@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /fastlane
+
+Sitemap: https://vecinoo.app/sitemap.xml

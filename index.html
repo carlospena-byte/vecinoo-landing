@@ -2,188 +2,255 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<script>
+  // FastLane invite links are shared as vecinoo.app/#fastlane/<code>; the
+  // self-registration page is served from /fastlane on this same domain.
+  if (location.hash.indexOf('#fastlane/') === 0) {
+    location.replace('/fastlane' + location.hash);
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Vecinoo — Administración residencial, sin complicaciones</title>
 <meta name="description" content="Vecinoo conecta a tu administración, residentes y seguridad: visitas con QR, reservas de amenidades, incidencias, pagos y comunicación en un mismo lugar." />
+<meta name="keywords" content="administración residencial, software para condominios, control de acceso residencial, visitas con QR, reservas de amenidades, app para residentes, gestión de residenciales, Vecinoo" />
+<meta name="author" content="Vecinoo" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://vecinoo.app/" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/icon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#0c1510" />
+<meta property="og:site_name" content="Vecinoo" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vecinoo.app/" />
 <meta property="og:title" content="Vecinoo — Administración residencial, sin complicaciones" />
 <meta property="og:description" content="Visitas, amenidades y comunicación en un mismo lugar, para condominios, residenciales y empresas administradoras." />
-<meta property="og:image" content="/images/hero-product.png" />
-<meta property="og:type" content="website" />
+<meta property="og:image" content="https://vecinoo.app/images/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Plataforma Vecinoo: panel de administración y app para residentes" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vecinoo — Administración residencial, sin complicaciones" />
+<meta name="twitter:description" content="Visitas, amenidades y comunicación en un mismo lugar, para condominios, residenciales y empresas administradoras." />
+<meta name="twitter:image" content="https://vecinoo.app/images/og-image.png" />
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Vecinoo", "url": "https://vecinoo.app/", "logo": "https://vecinoo.app/images/icons/icon-512.png", "email": "hola@vecinoo.app"}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Vecinoo", "url": "https://vecinoo.app/", "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vecinoo", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android, Web", "description": "Vecinoo conecta a tu administración, residentes y seguridad: visitas con QR, reservas de amenidades, incidencias, pagos y comunicación en un mismo lugar.", "url": "https://vecinoo.app/", "publisher": {"@type": "Organization", "name": "Vecinoo"}}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/home.css" />
 </head>
-<body>
+<body class="is-loading">
 
-<header class="nav">
-  <div class="container nav-inner">
-    <a href="#" class="logo">vecinoo</a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#plataforma">La plataforma</a>
-      <a href="#para-quien">Para quién</a>
-      <a href="#planes">Planes</a>
-    </nav>
-    <a href="#demo" class="btn btn-primary">Solicitar demo</a>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="loader-word">vecin<svg class="rg" viewBox="0 0 76 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="8"/><circle class="r2" cx="52" cy="24" r="20" stroke="currentColor" stroke-width="8"/></svg></span>
+    <div class="loader-count" id="loader-count">000</div>
   </div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<a href="#" class="logo" aria-label="Vecinoo">vecin<svg class="rg" viewBox="0 0 76 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="8"/><circle class="r2" cx="52" cy="24" r="20" stroke="currentColor" stroke-width="8"/></svg></a>
+<header class="nav" id="nav">
+  <nav class="nav-pill" aria-label="Principal">
+    <a href="#plataforma">Plataforma</a>
+    <a href="#para-quien">Para quién</a>
+    <a href="#planes">Precio</a>
+    <a href="#demo" class="cta">Solicitar demo</a>
+  </nav>
 </header>
 
 <main>
 
   <section class="hero">
-    <div class="container hero-inner">
-      <p class="eyebrow">Vecinoo · Gestión residencial</p>
-      <h1>Administración residencial,<br />sin complicaciones.</h1>
-      <p class="lede">Conecta a tu administración, residentes y seguridad.<br />Visitas, amenidades y comunicación en un mismo lugar.</p>
-      <div class="hero-actions">
-        <a href="#demo" class="btn btn-primary">Solicitar una demo</a>
-        <a href="#planes" class="btn btn-text">Explorar planes</a>
+    <div class="hero-orb" aria-hidden="true"></div>
+    <div class="wrap" style="width:100%">
+      <div class="hero-top">
+        <span class="eyebrow">Vecinoo · Gestión residencial</span>
       </div>
-      <p class="hero-note">Para condominios, residenciales y empresas administradoras.</p>
-      <div class="hero-stage">
-        <img src="/images/hero-product.png" width="1248" height="510" alt="Portal web de administración de Vecinoo junto a la app móvil de residentes" />
+      <div class="hero-badge" aria-hidden="true">
+        <svg viewBox="0 0 128 128"><defs><path id="circ" d="M64,64 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#circ">Para condominios · residenciales · administradoras ·</textPath></text></svg>
+        <span>v</span>
+      </div>
+      <h1>
+        <span class="ln"><span>Administración</span></span>
+        <span class="ln"><span>residencial,</span></span>
+        <span class="ln"><span class="serif">sin complicaciones.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-lede rv" style="--d:.5s">Conecta a tu administración, residentes y seguridad. Visitas, amenidades y comunicación en un mismo lugar.</p>
+        <div class="hero-actions rv" style="--d:.6s">
+          <a href="#demo" class="btn" data-cursor>Solicitar una demo <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+          <a href="#planes" class="btn ghost">Ver precio <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="chip c1"><b>✓</b>Visita autorizada · QR</div>
+      <div class="chip c2"><b>★</b>Salón social reservado</div>
+      <div class="chip c3"><b>!</b>Nuevo anuncio publicado</div>
+      <img src="/images/hero-product.png" width="2496" height="1020" alt="Portal web de administración de Vecinoo junto a la app móvil de residentes" data-parallax="-0.06" />
+    </div>
+  </section>
+
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Accesos con QR<em></em><i>Reservas organizadas</i><em></em>Comunicación centralizada<em></em><i>Visibilidad para administrar</i><em></em></span>
+      <span>Accesos con QR<em></em><i>Reservas organizadas</i><em></em>Comunicación centralizada<em></em><i>Visibilidad para administrar</i><em></em></span>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <p class="eyebrow">Manifiesto</p>
+      <p class="big" id="manifesto">Creemos que administrar un residencial no debería sentirse como apagar incendios. Es <span class="serif">una comunidad</span> que funciona sola cuando todos están conectados.</p>
+    </div>
+  </section>
+
+  <section id="plataforma" class="features">
+    <div class="wrap">
+      <div class="features-head">
+        <h2 class="rv">Todo lo que<br />pasa en tu <span class="serif" style="color:var(--forest)">comunidad.</span></h2>
+        <p class="rv" style="--d:.1s">Cuatro pilares que ordenan el día a día de la administración, los residentes y la seguridad.</p>
+      </div>
+      <div class="stack">
+        <article class="fcard" style="--i:0;--bg:#d3f26a;--fg:#0f1a14">
+          <div>
+            <div class="num">01</div>
+            <h3>Accesos con QR</h3>
+            <p>Invita con tranquilidad: comparte accesos y consulta el estado de tus visitas en tiempo real.</p>
+            <ul><li>Invitaciones</li><li>Control de visitas</li><li>Seguridad</li></ul>
+          </div>
+          <div class="fvis"><img src="/images/mobile-qr-invite.png" width="840" height="1732" alt="Formulario para crear una invitación con QR en la app de Vecinoo" loading="lazy" /></div>
+        </article>
+        <article class="fcard" style="--i:1;--bg:#cfc6ee;--fg:#0f1a14">
+          <div>
+            <div class="num">02</div>
+            <h3>Reservas organizadas</h3>
+            <p>Gestiona las amenidades desde una misma experiencia, sin chats ni hojas de cálculo.</p>
+            <ul><li>Amenidades</li><li>Calendario</li><li>Disponibilidad</li></ul>
+          </div>
+          <div class="fvis"><img src="/images/mobile-amenities.png" width="840" height="1732" alt="Reserva de amenidades en la app de Vecinoo" loading="lazy" /></div>
+        </article>
+        <article class="fcard" style="--i:2;--bg:#f5d983;--fg:#0f1a14">
+          <div>
+            <div class="num">03</div>
+            <h3>Comunicación centralizada</h3>
+            <p>Anuncios y solicitudes con un lugar definido. Todos al tanto, nadie perdido.</p>
+            <ul><li>Anuncios</li><li>Incidencias</li><li>Solicitudes</li></ul>
+          </div>
+          <div class="fvis"><img src="/images/mobile-home.png" width="840" height="1732" alt="Pantalla de inicio de la app de residentes" loading="lazy" /></div>
+        </article>
+        <article class="fcard" style="--i:3;--bg:#344f40;--fg:#f3f1e8">
+          <div>
+            <div class="num">04</div>
+            <h3>Visibilidad para administrar</h3>
+            <p>Conoce la actividad del residencial desde el portal web y da seguimiento a lo que necesita atención.</p>
+            <ul><li>Portal web</li><li>Pagos</li><li>Reportes</li></ul>
+          </div>
+          <div class="fvis"><img src="/images/web-dashboard.png" width="2880" height="2048" alt="Portal web de administración de Vecinoo" loading="lazy" /></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="value-strip" aria-label="Beneficios clave">
-    <ul class="container">
-      <li><span>01</span>Accesos con QR</li>
-      <li><span>02</span>Reservas organizadas</li>
-      <li><span>03</span>Comunicación centralizada</li>
-      <li><span>04</span>Visibilidad para administrar</li>
-    </ul>
-  </section>
-
-  <section id="para-quien" class="profiles">
-    <div class="container">
-      <p class="eyebrow">Pensado para tu forma de administrar</p>
-      <div class="profiles-head">
-        <h2>Tu comunidad.<br />Tu siguiente paso.</h2>
-        <p>¿Tomas decisiones para un residencial o gestionas varios? Encuentra el enfoque que se ajusta a tu operación.</p>
-      </div>
-      <div class="profile-grid">
-        <article class="profile-card tone-sage">
-          <p class="card-tag">01 / Administración</p>
-          <h3>Orden en el día a día</h3>
-          <p>Centraliza solicitudes, reservas y comunicación con los residentes.</p>
-          <a href="#demo" class="card-link">Quiero ordenar mi operación →</a>
-        </article>
-        <article class="profile-card tone-lavender">
-          <p class="card-tag">02 / Junta directiva</p>
-          <h3>Visibilidad para decidir</h3>
-          <p>Conoce la actividad del residencial y da seguimiento a lo que necesita atención.</p>
-          <a href="#demo" class="card-link">Busco mayor control →</a>
-        </article>
-        <article class="profile-card tone-honey">
-          <p class="card-tag">03 / Administradoras</p>
-          <h3>Una visión de tus residenciales</h3>
-          <p>Explora una solución para gestionar múltiples comunidades con el plan Enterprise.</p>
-          <a href="#demo" class="card-link">Administro varios residenciales →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="plataforma" class="experience">
-    <div class="container experience-inner">
-      <div class="experience-copy">
+  <section class="phones">
+    <div class="wrap phones-grid">
+      <div>
         <p class="eyebrow">Para quien vive ahí</p>
-        <h2>Una comunidad<br />mejor conectada.</h2>
-        <p class="experience-lede">Lo cotidiano se resuelve desde el celular. Tu equipo mantiene el control desde el portal web.</p>
-        <ul class="feature-list">
-          <li>
-            <h3>Invita con tranquilidad</h3>
-            <p>Comparte accesos y consulta el estado de tus visitas.</p>
-          </li>
-          <li>
-            <h3>Organiza los espacios comunes</h3>
-            <p>Gestiona reservas de amenidades desde una misma experiencia.</p>
-          </li>
-          <li>
-            <h3>Mantén a todos al tanto</h3>
-            <p>Anuncios y solicitudes con un lugar definido.</p>
-          </li>
+        <h2>Una comunidad <span class="serif">mejor conectada.</span></h2>
+        <p class="lede">Lo cotidiano se resuelve desde el celular. Tu equipo mantiene el control desde el portal web.</p>
+        <ul class="plist">
+          <li class="rv"><span>i.</span><h3>Invita con tranquilidad</h3><p>Comparte accesos y consulta el estado de tus visitas.</p></li>
+          <li class="rv" style="--d:.08s"><span>ii.</span><h3>Organiza los espacios comunes</h3><p>Gestiona reservas de amenidades desde una misma experiencia.</p></li>
+          <li class="rv" style="--d:.16s"><span>iii.</span><h3>Mantén a todos al tanto</h3><p>Anuncios y solicitudes con un lugar definido.</p></li>
         </ul>
       </div>
-      <div class="experience-art">
-        <img src="/images/phones.png" width="654" height="657" alt="App de residentes de Vecinoo: pantalla de inicio y lista de visitas" loading="lazy" />
+      <div class="phone-art">
+        <img class="p-main" src="/images/phones.png" width="1270" height="1234" alt="App de residentes de Vecinoo: pantalla de inicio y lista de visitas" loading="lazy" data-parallax="0.05" />
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien" class="aud">
+    <div class="wrap">
+      <div class="aud-head">
+        <h2 class="rv">Tu comunidad.<br /><span class="serif">Tu siguiente paso.</span></h2>
+        <p class="rv" style="--d:.1s">¿Tomas decisiones para un residencial o gestionas varios? Encuentra el enfoque que se ajusta a tu operación.</p>
+      </div>
+      <div class="panels" id="panels">
+        <article class="panel active" style="--bg:#d3f26a" tabindex="0">
+          <span class="tag">01 / Administración</span><span class="big-n" aria-hidden="true">1</span>
+          <div><h3>Orden en el día a día</h3>
+            <div class="more"><p>Centraliza solicitudes, reservas y comunicación con los residentes.</p><a href="#demo">Quiero ordenar mi operación →</a></div></div>
+        </article>
+        <article class="panel" style="--bg:#cfc6ee" tabindex="0">
+          <span class="tag">02 / Junta directiva</span><span class="big-n" aria-hidden="true">2</span>
+          <div><h3>Visibilidad para decidir</h3>
+            <div class="more"><p>Conoce la actividad del residencial y da seguimiento a lo que necesita atención.</p><a href="#demo">Busco mayor control →</a></div></div>
+        </article>
+        <article class="panel" style="--bg:#f5d983" tabindex="0">
+          <span class="tag">03 / Administradoras</span><span class="big-n" aria-hidden="true">3</span>
+          <div><h3>Una visión de tus residenciales</h3>
+            <div class="more"><p>Hablemos de cómo gestionar múltiples comunidades con una sola operación.</p><a href="#demo">Administro varios residenciales →</a></div></div>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="planes" class="pricing">
-    <div class="container">
-      <p class="eyebrow">Un plan para tu comunidad</p>
-      <h2>Paga según el tamaño<br />de tu residencial.</h2>
-      <p class="pricing-lede">Una base fija más un costo por apartamento, con un mínimo mensual.<br />Precios de referencia: la cotización final se adapta a tu residencial.</p>
+    <div class="wrap">
+      <div class="price-layout">
+        <div class="price-left">
+          <p class="eyebrow">Un solo precio</p>
+          <h2>Paga según el tamaño <span class="serif">de tu residencial.</span></h2>
+          <p class="lede">Un precio por apartamento, con todas las funciones incluidas. Sin planes, sin costo por usuario y sin costo para los residentes.</p>
+          <div class="calc">
+            <label for="units-slider"><span>Número de apartamentos</span><output id="units-value" for="units-slider">60</output></label>
+            <input type="range" id="units-slider" min="40" max="400" step="10" value="60" />
+            <div class="calc-scale"><span>40</span><span>400</span></div>
+          </div>
+        </div>
 
-      <div class="pricing-calculator">
-        <label for="units-slider"><span>Número de apartamentos</span><output id="units-value" for="units-slider">50</output></label>
-        <input type="range" id="units-slider" min="5" max="500" step="5" value="50" />
+        <article class="pcard feat" data-base="0" data-per-unit="3.50" data-min="140">
+          <p class="tag">Todo incluido <span class="pill">$3.50 por apartamento</span></p>
+          <p class="ptotal"><span class="pamount price-amount">$0.00</span><small>/ mes</small></p>
+          <p class="pper price-per-unit">≈ $0.00 por apartamento</p>
+          <ul class="checks"><li>Control de visitas con QR</li><li>Gestión de apartamentos</li><li>Anuncios</li><li>Reservas de amenidades</li><li>Incidencias</li><li>Pagos y comprobantes</li><li>Onboarding y capacitación incluidos</li></ul>
+          <a href="#demo" class="btn dark">Probar 30 días <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+        </article>
       </div>
 
-      <div class="pricing-grid">
-        <article class="price-card" data-base="149" data-per-unit="0.60" data-min="149">
-          <p class="card-tag">Básico</p>
-          <h3>Para ordenar los accesos</h3>
-          <p class="price-total"><span class="price-amount">$0.00</span><span class="price-period">/ mes</span></p>
-          <p class="price-per-unit">≈ $0.00 por apartamento</p>
-          <ul class="check-list">
-            <li>Control de visitas con QR</li>
-            <li>Gestión de apartamentos</li>
-            <li>Anuncios</li>
-          </ul>
-          <a href="#demo" class="btn btn-text" data-plan="Básico">Explorar Básico</a>
-        </article>
-        <article class="price-card price-card-featured" data-base="149" data-per-unit="0.90" data-min="149">
-          <p class="card-tag">Pro · Gestión integral</p>
-          <h3>Para la gestión del día a día</h3>
-          <p class="price-total"><span class="price-amount">$0.00</span><span class="price-period">/ mes</span></p>
-          <p class="price-per-unit">≈ $0.00 por apartamento</p>
-          <ul class="check-list">
-            <li>Todo lo de Básico</li>
-            <li>Reservas de amenidades</li>
-            <li>Incidencias</li>
-            <li>Pagos y comprobantes</li>
-          </ul>
-          <a href="#demo" class="btn btn-primary" data-plan="Pro">Solicitar demo de Pro</a>
-        </article>
-        <article class="price-card" data-base="249" data-per-unit="1.20" data-min="249">
-          <p class="card-tag">Enterprise</p>
-          <h3>Para múltiples residenciales</h3>
-          <p class="price-total"><span class="price-amount">$0.00</span><span class="price-period">/ mes</span></p>
-          <p class="price-per-unit">≈ $0.00 por apartamento</p>
-          <ul class="check-list">
-            <li>Todo lo de Pro</li>
-            <li>Soporte prioritario</li>
-            <li>Múltiples residenciales</li>
-            <li>Reportes avanzados</li>
-          </ul>
-          <a href="#demo" class="btn btn-text" data-plan="Enterprise">Hablar con ventas</a>
-        </article>
-      </div>
-      <p class="pricing-note">Ejemplo para <span id="units-note">50</span> apartamentos. Importes de referencia, sujetos a cotización.</p>
+      <ul class="facts">
+        <li><b>$3.50</b><span>por apartamento al mes, todo incluido</span></li>
+        <li><b>$140</b><span>mínimo mensual</span></li>
+        <li><b>$35</b><span>por apartamento al año con pago anual: 2 meses gratis</span></li>
+      </ul>
+      <p class="pnote">Ejemplo para <span id="units-note">60</span> apartamentos. Precios en USD; las condiciones de facturación se confirman en tu propuesta.</p>
     </div>
   </section>
 
   <section id="demo" class="demo">
-    <div class="container demo-inner">
-      <div class="demo-copy">
+    <div class="wrap demo-grid">
+      <div>
         <p class="eyebrow">Hablemos de tu residencial</p>
-        <h2>Una demo con<br />tu comunidad<br />en mente.</h2>
-        <p class="demo-lede">Cuéntanos qué administras y qué necesitas mejorar. Así podemos mostrarte los flujos y el plan que tienen sentido para ti.</p>
-        <ol class="demo-steps">
+        <h2>Una demo con <span class="serif">tu comunidad</span> en mente.</h2>
+        <p class="lede">Cuéntanos qué administras y qué necesitas mejorar. Así podemos mostrarte los flujos y cómo funcionaría en tu residencial.</p>
+        <ol class="steps">
           <li><span>01</span>Conocemos tu operación</li>
           <li><span>02</span>Revisamos los flujos relevantes</li>
-          <li><span>03</span>Evaluamos el plan adecuado</li>
+          <li><span>03</span>Te compartimos una propuesta</li>
         </ol>
       </div>
 
-      <form class="demo-form" id="demo-form" novalidate>
+      <form class="dform" id="demo-form" novalidate>
         <h3>Solicita tu demo</h3>
-        <p class="form-hint">Todos los campos son obligatorios.</p>
-        <div class="form-grid">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" />
+        <p class="hint">Todos los campos son obligatorios.</p>
+        <div class="fgrid">
           <label class="field"><span>Nombre completo</span><input name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required /></label>
           <label class="field"><span>Correo de contacto</span><input name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required /></label>
           <label class="field"><span>Tu cargo</span>
@@ -199,7 +266,7 @@
           <label class="field"><span>Residencial o empresa</span><input name="empresa" type="text" placeholder="Nombre de la comunidad" autocomplete="organization" required /></label>
           <label class="field"><span>Apartamentos en total</span><input name="apartamentos" type="number" min="1" inputmode="numeric" placeholder="Ej. 50" required /></label>
           <label class="field"><span>Residenciales que administras</span><input name="residenciales" type="number" min="1" inputmode="numeric" placeholder="Ej. 1" required /></label>
-          <label class="field field-wide"><span>¿Qué necesitas mejorar primero?</span>
+          <label class="field wide"><span>¿Qué necesitas mejorar primero?</span>
             <select name="prioridad" required>
               <option value="" selected disabled>Accesos, reservas, pagos o comunicación</option>
               <option>Accesos y visitas</option>
@@ -210,72 +277,194 @@
             </select>
           </label>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Solicitar mi demo</button>
-        <p class="form-status" id="form-status" role="status" aria-live="polite">Usaremos estos datos para contactarte sobre tu solicitud.</p>
+        <button type="submit" class="btn">Solicitar mi demo <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button>
+        <p class="fstatus" id="form-status" role="status" aria-live="polite">Usaremos estos datos para contactarte sobre tu solicitud.</p>
       </form>
     </div>
   </section>
 
 </main>
 
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
 <footer class="footer">
-  <div class="container footer-inner">
-    <span class="logo">vecinoo</span>
-    <nav class="footer-links" aria-label="Legal">
-      <a href="/terminos">Términos y condiciones</a>
-      <a href="/privacidad">Política de privacidad</a>
-      <a href="/eliminar-datos">Eliminar mis datos</a>
-    </nav>
-    <p>Gestión residencial, más cerca de tu comunidad.</p>
+  <div class="wrap">
+    <div class="footer-top">
+      <nav aria-label="Legal">
+        <a href="/terminos">Términos y condiciones</a>
+        <a href="/privacidad">Política de privacidad</a>
+        <a href="/eliminar-datos">Eliminar mis datos</a>
+        <a href="mailto:hola@vecinoo.app">hola@vecinoo.app</a>
+      </nav>
+      <p>Gestión residencial, más cerca de tu comunidad.</p>
+    </div>
   </div>
+  <div class="mega" aria-hidden="true">vecin<svg class="rg" viewBox="0 0 76 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="8"/><circle class="r2" cx="52" cy="24" r="20" stroke="currentColor" stroke-width="8"/></svg></div>
 </footer>
 
+<script src="/form-validation.js"></script>
 <script>
-  var slider = document.getElementById('units-slider');
-  var unitsValue = document.getElementById('units-value');
-  var unitsNote = document.getElementById('units-note');
-  var priceCards = document.querySelectorAll('.price-card');
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  function money(n) { return '$' + n.toFixed(2); }
+  /* Loader */
+  var loader = $('#loader'), count = $('#loader-count'), n = 0;
+  function finish() {
+    loader.classList.add('done');
+    document.body.classList.remove('is-loading');
+    setTimeout(function () { document.body.classList.add('ready'); }, 450);
+    setTimeout(function () { loader.style.display = 'none'; }, 1000);
+  }
+  if (reduce) { finish(); } else {
+    var t = setInterval(function () {
+      n = Math.min(100, n + Math.ceil(Math.random() * 14));
+      count.textContent = String(n).padStart(3, '0');
+      if (n >= 100) { clearInterval(t); setTimeout(finish, 250); }
+    }, 70);
+  }
 
+  /* Reveal on view */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv').forEach(function (el) { io.observe(el); });
+
+  /* Manifesto word-by-word */
+  var m = $('#manifesto'), words = [];
+  (function split(node) {
+    $$(':scope > *', node); // noop for scope check
+    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function (p) {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+          var s = document.createElement('span'); s.className = 'w'; s.textContent = p; frag.appendChild(s); words.push(s);
+        });
+        node.replaceChild(frag, c);
+      } else if (c.nodeType === 1) {
+        var inner = c.textContent; c.textContent = '';
+        inner.split(/(\s+)/).forEach(function (p) {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { c.appendChild(document.createTextNode(p)); return; }
+          var s = document.createElement('span'); s.className = 'w ' + c.className; s.textContent = p; c.appendChild(s); words.push(s);
+        });
+        c.className = '';
+      }
+    });
+  })(m);
+
+  /* Scroll-driven bits */
+  var darkSecs = $$('.phones, .pricing, .demo, .footer, .fcard:last-child'), logo = $('.logo'), nav = $('#nav'), lastY = 0, ticking = false;
+  var para = $$('[data-parallax]');
+  var cards = $$('.fcard');
+  function onScroll() {
+    var y = scrollY, vh = innerHeight;
+    // nav hide on scroll down
+    nav.classList.toggle('hide', y > lastY && y > 300);
+    logo.classList.toggle('hide', y > lastY && y > 300);
+    var ly = 40, onDark = darkSecs.some(function (d) { var b = d.getBoundingClientRect(); return b.top <= ly && b.bottom >= ly; });
+    logo.classList.toggle('on-dark', onDark);
+    lastY = y;
+    // manifesto progress
+    var r = m.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+    var upto = Math.floor(p * words.length * 1.1);
+    words.forEach(function (w, i) { w.classList.toggle('on', i < upto); });
+    if (reduce) return;
+    // parallax
+    para.forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      var d = (b.top + b.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
+      el.style.transform = 'translate3d(0,' + d.toFixed(1) + 'px,0)';
+    });
+    // stacked cards: scale down as the next one covers
+    if (innerWidth > 860) {
+      cards.forEach(function (c, i) {
+        var next = cards[i + 1];
+        if (!next) return;
+        var nt = next.getBoundingClientRect().top, ct = c.getBoundingClientRect().top;
+        var k = Math.min(1, Math.max(0, 1 - (nt - ct) / (c.offsetHeight)));
+        c.style.transform = 'scale(' + (1 - k * .05).toFixed(4) + ')';
+        c.style.filter = 'brightness(' + (1 - k * .12).toFixed(3) + ')';
+      });
+    }
+  }
+  addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); }
+  }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Cursor */
+  var cur = $('#cursor');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    var cx = 0, cy = 0, tx = 0, ty = 0;
+    addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); });
+    (function loop() { cx += (tx - cx) * .22; cy += (ty - cy) * .22; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(loop); })();
+    $$('a, button, .panel').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { cur.classList.add('big'); });
+      el.addEventListener('mouseleave', function () { cur.classList.remove('big'); });
+    });
+  }
+
+  /* Accordion panels */
+  var panels = $$('.panel');
+  function activate(p) { panels.forEach(function (x) { x.classList.toggle('active', x === p); }); }
+  panels.forEach(function (p) {
+    if (matchMedia('(hover: hover)').matches) p.addEventListener('mouseenter', function () { activate(p); });
+    p.addEventListener('click', function () { activate(p); });
+    p.addEventListener('focus', function () { activate(p); });
+  });
+
+  /* Pricing */
+  var slider = $('#units-slider'), unitsValue = $('#units-value'), unitsNote = $('#units-note');
+  var priceCards = $$('.pcard');
+  function money(v) { return '$' + v.toFixed(2); }
   function updatePricing() {
     var units = parseInt(slider.value, 10);
-    unitsValue.textContent = units;
-    unitsNote.textContent = units;
+    unitsValue.textContent = units; unitsNote.textContent = units;
     slider.style.setProperty('--fill', ((units - slider.min) / (slider.max - slider.min) * 100) + '%');
     priceCards.forEach(function (card) {
       var total = Math.max(parseFloat(card.dataset.base) + parseFloat(card.dataset.perUnit) * units, parseFloat(card.dataset.min));
-      card.querySelector('.price-amount').textContent = money(total);
-      card.querySelector('.price-per-unit').textContent = '≈ ' + money(total / units) + ' por apartamento';
+      $('.price-amount', card).textContent = money(total);
+      $('.price-per-unit', card).textContent = '≈ ' + money(total / units) + ' por apartamento';
     });
   }
   slider.addEventListener('input', updatePricing);
   updatePricing();
 
-  // Demo form: no backend yet, so it opens a pre-filled email to the sales inbox.
-  var form = document.getElementById('demo-form');
-  var status = document.getElementById('form-status');
+  /* Demo form: posts to /api/demo, which emails the sales inbox via Resend. */
+  var form = $('#demo-form'), status = $('#form-status'), submitBtn = $('button[type="submit"]', form);
+  var toast = $('#toast'), toastTimer;
+  function showToast(message, isError) {
+    toast.textContent = message;
+    toast.classList.toggle('error', !!isError);
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 6000);
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    var d = new FormData(form);
-    var body = [
-      'Nombre: ' + d.get('nombre'),
-      'Correo: ' + d.get('correo'),
-      'Cargo: ' + d.get('cargo'),
-      'Residencial o empresa: ' + d.get('empresa'),
-      'Apartamentos en total: ' + d.get('apartamentos'),
-      'Residenciales que administra: ' + d.get('residenciales'),
-      'Prioridad: ' + d.get('prioridad')
-    ].join('\n');
-    window.location.href = 'mailto:hola@vecinoo.app?subject=' +
-      encodeURIComponent('Solicitud de demo — ' + d.get('empresa')) +
-      '&body=' + encodeURIComponent(body);
-    status.textContent = 'Se abrió tu correo con la solicitud lista para enviar.';
+    if (!VForm.validate(form)) { status.textContent = 'Revisa los campos marcados en rojo.'; showToast('Revisa los campos marcados.', true); return; }
+    var payload = {};
+    new FormData(form).forEach(function (v, k) { payload[k] = v; });
+    submitBtn.disabled = true;
+    status.textContent = 'Enviando tu solicitud…';
+    fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        if (!r.ok) throw new Error('send_failed');
+        form.reset(); VForm.reset(form);
+        status.textContent = '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.';
+        showToast('¡Solicitud enviada! Te contactaremos pronto.');
+      }).catch(function () {
+        status.textContent = 'No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos a hola@vecinoo.app.';
+        showToast('No pudimos enviar tu solicitud. Intenta de nuevo.', true);
+      }).then(function () { submitBtn.disabled = false; });
   });
+})();
 </script>
 
 </body>
