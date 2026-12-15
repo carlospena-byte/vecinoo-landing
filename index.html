@@ -37,10 +37,12 @@
 <meta name="twitter:description" content="Visitas, amenidades y comunicación en un mismo lugar, para condominios, residenciales y empresas administradoras." />
 <meta name="twitter:image" content="https://vecinoo.app/images/og-image.png" />
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Vecinoo", "url": "https://vecinoo.app/", "logo": "https://vecinoo.app/images/icons/icon-512.png", "email": "hola@vecinoo.app"}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Vecinoo", "url": "https://vecinoo.app/", "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vecinoo", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android, Web", "description": "Vecinoo conecta a tu administración, residentes y seguridad: visitas con QR, reservas de amenidades, incidencias, pagos y comunicación en un mismo lugar.", "url": "https://vecinoo.app/", "publisher": {"@type": "Organization", "name": "Vecinoo"}}]</script>
+<script type="application/ld+json" id="ld-faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es Vecinoo?", "acceptedAnswer": {"@type": "Answer", "text": "Una plataforma de gestión residencial que conecta a la administración, los residentes y la seguridad. Incluye una app móvil para residentes y un portal web de administración, con visitas por QR, reservas de amenidades, incidencias, pagos y comunicados."}}, {"@type": "Question", "name": "¿Cómo funciona el control de acceso con QR?", "acceptedAnswer": {"@type": "Answer", "text": "El residente invita a su visita desde la app con un enlace. El visitante completa sus datos y, al llegar, portería valida el código QR."}}, {"@type": "Question", "name": "¿Vecinoo cobra por reservar amenidades o procesa pagos?", "acceptedAnswer": {"@type": "Answer", "text": "No. El costo mostrado es informativo y la aplicación no procesa pagos. Registra y da seguimiento a pagos y comprobantes; el cobro lo gestiona cada administración."}}, {"@type": "Question", "name": "¿Cuánto cuesta Vecinoo?", "acceptedAnswer": {"@type": "Answer", "text": "Un solo precio por apartamento: $3.50 al mes con todas las funciones incluidas, con un mínimo de $140 al mes. Con pago anual son $35 por apartamento al año (2 meses gratis). Precios en USD."}}, {"@type": "Question", "name": "¿Incluye capacitación?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el onboarding y la capacitación están incluidos."}}, {"@type": "Question", "name": "¿Cómo inicio sesión?", "acceptedAnswer": {"@type": "Answer", "text": "Con tu correo: recibes un código de 6 dígitos para verificar tu identidad. También puedes proteger la app con la biometría de tu teléfono."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/home.css" />
+<link rel="stylesheet" href="/site.css" />
 </head>
 <body class="is-loading">
 
@@ -53,15 +55,26 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-<a href="#" class="logo" aria-label="Vecinoo">vecin<svg class="rg" viewBox="0 0 76 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="8"/><circle class="r2" cx="52" cy="24" r="20" stroke="currentColor" stroke-width="8"/></svg></a>
+<a href="/" class="logo" aria-label="Vecinoo">vecin<svg class="rg" viewBox="0 0 76 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="8"/><circle class="r2" cx="52" cy="24" r="20" stroke="currentColor" stroke-width="8"/></svg></a>
 <header class="nav" id="nav">
   <nav class="nav-pill" aria-label="Principal">
-    <a href="#plataforma">Plataforma</a>
-    <a href="#para-quien">Para quién</a>
-    <a href="#planes">Precio</a>
-    <a href="#demo" class="cta">Solicitar demo</a>
+    <div class="dd"><a href="/funciones" class="dd-t" aria-haspopup="true">Funciones</a><div class="dd-p"><a href="/funciones/control-de-acceso-con-qr">Visitas con QR</a><a href="/funciones/reservas-de-amenidades">Reservas de amenidades</a><a href="/funciones/cuotas-y-pagos">Cuotas y pagos</a><a href="/funciones/incidencias-y-reportes">Incidencias y reportes</a><a href="/funciones/comunicados-y-anuncios">Comunicados y anuncios</a></div></div>
+    <div class="dd"><a href="/soluciones/administradores-de-residenciales" class="dd-t" aria-haspopup="true">Soluciones</a><div class="dd-p"><a href="/soluciones/administradores-de-residenciales">Administradores de residenciales</a><a href="/soluciones/juntas-directivas-y-condominios">Juntas directivas</a><a href="/soluciones/empresas-administradoras">Empresas administradoras</a><a href="/soluciones/app-para-residentes">App para residentes</a></div></div>
+    <a href="/precios">Precio</a>
+    <a href="/ayuda">Ayuda</a>
+    <a href="/#demo" class="cta">Solicitar demo</a>
   </nav>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
 </header>
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-in">
+    <p class="mnav-h">Funciones</p><a href="/funciones/control-de-acceso-con-qr">Visitas con QR</a><a href="/funciones/reservas-de-amenidades">Reservas de amenidades</a><a href="/funciones/cuotas-y-pagos">Cuotas y pagos</a><a href="/funciones/incidencias-y-reportes">Incidencias y reportes</a><a href="/funciones/comunicados-y-anuncios">Comunicados y anuncios</a>
+    <p class="mnav-h">Soluciones</p><a href="/soluciones/administradores-de-residenciales">Administradores de residenciales</a><a href="/soluciones/juntas-directivas-y-condominios">Juntas directivas</a><a href="/soluciones/empresas-administradoras">Empresas administradoras</a><a href="/soluciones/app-para-residentes">App para residentes</a>
+    <p class="mnav-h">Más</p>
+    <a href="/precios">Precio</a><a href="/preguntas-frecuentes">Preguntas frecuentes</a><a href="/ayuda">Centro de ayuda</a>
+    <a href="/#demo" class="btn mnav-cta">Solicitar demo <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+  </div>
+</div>
 
 <main>
 
@@ -123,6 +136,7 @@
             <h3>Accesos con QR</h3>
             <p>Invita con tranquilidad: comparte accesos y consulta el estado de tus visitas en tiempo real.</p>
             <ul><li>Invitaciones</li><li>Control de visitas</li><li>Seguridad</li></ul>
+            <a class="more-link" href="/funciones/control-de-acceso-con-qr">Saber más →</a>
           </div>
           <div class="fvis"><img src="/images/mobile-qr-invite.png" width="840" height="1732" alt="Formulario para crear una invitación con QR en la app de Vecinoo" loading="lazy" /></div>
         </article>
@@ -132,6 +146,7 @@
             <h3>Reservas organizadas</h3>
             <p>Gestiona las amenidades desde una misma experiencia, sin chats ni hojas de cálculo.</p>
             <ul><li>Amenidades</li><li>Calendario</li><li>Disponibilidad</li></ul>
+            <a class="more-link" href="/funciones/reservas-de-amenidades">Saber más →</a>
           </div>
           <div class="fvis"><img src="/images/mobile-amenities.png" width="840" height="1732" alt="Reserva de amenidades en la app de Vecinoo" loading="lazy" /></div>
         </article>
@@ -141,6 +156,7 @@
             <h3>Comunicación centralizada</h3>
             <p>Anuncios y solicitudes con un lugar definido. Todos al tanto, nadie perdido.</p>
             <ul><li>Anuncios</li><li>Incidencias</li><li>Solicitudes</li></ul>
+            <a class="more-link" href="/funciones/comunicados-y-anuncios">Saber más →</a>
           </div>
           <div class="fvis"><img src="/images/mobile-home.png" width="840" height="1732" alt="Pantalla de inicio de la app de residentes" loading="lazy" /></div>
         </article>
@@ -150,6 +166,7 @@
             <h3>Visibilidad para administrar</h3>
             <p>Conoce la actividad del residencial desde el portal web y da seguimiento a lo que necesita atención.</p>
             <ul><li>Portal web</li><li>Pagos</li><li>Reportes</li></ul>
+            <a class="more-link" href="/funciones/cuotas-y-pagos">Saber más →</a>
           </div>
           <div class="fvis"><img src="/images/web-dashboard.png" width="2880" height="2048" alt="Portal web de administración de Vecinoo" loading="lazy" /></div>
         </article>
@@ -233,6 +250,16 @@
     </div>
   </section>
 
+<!--faq-->
+  <section class="s-sec s-faq home-faq" id="preguntas">
+    <div class="wrap s-split">
+      <div class="s-head"><p class="eyebrow">FAQ</p><h2>Preguntas <span class="serif">frecuentes</span></h2><p class="s-sub">Lo que más nos preguntan administradores y vecinos.</p>
+        <a href="/preguntas-frecuentes" class="btn ghost" style="margin-top:28px">Ver todas <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a></div>
+      <div class="qa-list"><details class="qa"><summary><span>¿Qué es Vecinoo?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Una plataforma de gestión residencial que conecta a la administración, los residentes y la seguridad. Incluye una app móvil para residentes y un portal web de administración, con visitas por QR, reservas de amenidades, incidencias, pagos y comunicados.</p></div></details><details class="qa"><summary><span>¿Cómo funciona el control de acceso con QR?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>El residente invita a su visita desde la app con un enlace. El visitante completa sus datos y, al llegar, portería valida el código QR.</p></div></details><details class="qa"><summary><span>¿Vecinoo cobra por reservar amenidades o procesa pagos?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>No. El costo mostrado es informativo y la aplicación no procesa pagos. Registra y da seguimiento a pagos y comprobantes; el cobro lo gestiona cada administración.</p></div></details><details class="qa"><summary><span>¿Cuánto cuesta Vecinoo?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Un solo precio por apartamento: $3.50 al mes con todas las funciones incluidas, con un mínimo de $140 al mes. Con pago anual son $35 por apartamento al año (2 meses gratis). Precios en USD.</p></div></details><details class="qa"><summary><span>¿Incluye capacitación?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Sí, el onboarding y la capacitación están incluidos.</p></div></details><details class="qa"><summary><span>¿Cómo inicio sesión?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Con tu correo: recibes un código de 6 dígitos para verificar tu identidad. También puedes proteger la app con la biometría de tu teléfono.</p></div></details></div>
+    </div>
+  </section>
+  <!--/faq-->
+
   <section id="demo" class="demo">
     <div class="wrap demo-grid">
       <div>
@@ -289,14 +316,10 @@
 
 <footer class="footer">
   <div class="wrap">
+    <div class="fcols"><div class="fcol"><p class="fcol-h">Funciones</p><ul><li><a href="/funciones/control-de-acceso-con-qr">Visitas con QR</a></li><li><a href="/funciones/reservas-de-amenidades">Reservas de amenidades</a></li><li><a href="/funciones/cuotas-y-pagos">Cuotas y pagos</a></li><li><a href="/funciones/incidencias-y-reportes">Incidencias y reportes</a></li><li><a href="/funciones/comunicados-y-anuncios">Comunicados y anuncios</a></li></ul></div><div class="fcol"><p class="fcol-h">Soluciones</p><ul><li><a href="/soluciones/administradores-de-residenciales">Administradores de residenciales</a></li><li><a href="/soluciones/juntas-directivas-y-condominios">Juntas directivas</a></li><li><a href="/soluciones/empresas-administradoras">Empresas administradoras</a></li><li><a href="/soluciones/app-para-residentes">App para residentes</a></li></ul></div><div class="fcol"><p class="fcol-h">Ayuda</p><ul><li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="/ayuda">Centro de ayuda</a></li><li><a href="/ayuda/no-recibo-el-codigo-de-verificacion">No recibo el código de verificación</a></li><li><a href="/ayuda/mi-correo-no-aparece-en-la-app">La app dice que no reconoce mi correo</a></li><li><a href="/ayuda/como-invitar-a-una-visita">Cómo invitar a una visita</a></li><li><a href="/ayuda/mi-visita-no-puede-completar-sus-datos">Mi visita no puede completar sus datos o el enlace no funciona</a></li></ul></div><div class="fcol"><p class="fcol-h">Vecinoo</p><ul><li><a href="/precios">Precio</a></li><li><a href="/#demo">Solicitar demo</a></li><li><a href="/terminos">Términos y condiciones</a></li><li><a href="/privacidad">Política de privacidad</a></li><li><a href="/eliminar-datos">Eliminar mis datos</a></li><li><a href="mailto:hola@vecinoo.app">hola@vecinoo.app</a></li></ul></div></div>
     <div class="footer-top">
-      <nav aria-label="Legal">
-        <a href="/terminos">Términos y condiciones</a>
-        <a href="/privacidad">Política de privacidad</a>
-        <a href="/eliminar-datos">Eliminar mis datos</a>
-        <a href="mailto:hola@vecinoo.app">hola@vecinoo.app</a>
-      </nav>
       <p>Gestión residencial, más cerca de tu comunidad.</p>
+      <p>© 2026 Vecinoo</p>
     </div>
   </div>
   <div class="mega" aria-hidden="true">vecin<svg class="rg" viewBox="0 0 76 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="8"/><circle class="r2" cx="52" cy="24" r="20" stroke="currentColor" stroke-width="8"/></svg></div>
@@ -467,5 +490,6 @@
 })();
 </script>
 
+<script src="/site.js" defer></script>
 </body>
 </html>

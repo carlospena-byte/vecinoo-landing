@@ -1,7 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vecinoo.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://vecinoo.app/privacidad</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://vecinoo.app/terminos</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://vecinoo.app/eliminar-datos</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://vecinoo.app/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vecinoo.app/funciones</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vecinoo.app/funciones/control-de-acceso-con-qr</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/funciones/reservas-de-amenidades</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/funciones/cuotas-y-pagos</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/funciones/incidencias-y-reportes</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/funciones/comunicados-y-anuncios</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/soluciones/administradores-de-residenciales</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/soluciones/juntas-directivas-y-condominios</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/soluciones/empresas-administradoras</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/soluciones/app-para-residentes</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/precios</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vecinoo.app/preguntas-frecuentes</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vecinoo.app/ayuda</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/no-recibo-el-codigo-de-verificacion</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/mi-correo-no-aparece-en-la-app</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/como-invitar-a-una-visita</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/mi-visita-no-puede-completar-sus-datos</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/como-cancelar-o-cambiar-una-reserva</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/no-puedo-reservar-mi-horario-esta-ocupado</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/como-reportar-una-incidencia</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/cambiar-mi-correo-o-mi-unidad</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/sin-conexion-o-sesion-expirada</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/ayuda/eliminar-mi-cuenta-y-mis-datos</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vecinoo.app/terminos</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://vecinoo.app/privacidad</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://vecinoo.app/eliminar-datos</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
