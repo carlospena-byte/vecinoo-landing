@@ -19,19 +19,22 @@ def sl(slug): return f"/soluciones/{slug}"
 def hl(slug): return f"/ayuda/{slug}"
 
 # ───────────── Shared chrome ─────────────
-def nav_html():
-    feats = "".join(f'<a href="{fl(f["slug"])}">{e(f["short"])}</a>' for f in FEATURES)
-    sols = "".join(f'<a href="{sl(s["slug"])}">{e(s["short"])}</a>' for s in SOLUTIONS)
-    m_f = "".join(f'<a href="{fl(f["slug"])}">{e(f["short"])}</a>' for f in FEATURES)
-    m_s = "".join(f'<a href="{sl(s["slug"])}">{e(s["short"])}</a>' for s in SOLUTIONS)
+def nav_html(cur=""):
+    def cu(href, sect=None):
+        on = (cur == href) or (sect and (cur == sect or cur.startswith(sect + "/")))
+        return ' aria-current="page"' if on else ""
+    feats = "".join(f'<a href="{fl(f["slug"])}"{cu(fl(f["slug"]))}>{e(f["short"])}</a>' for f in FEATURES)
+    sols = "".join(f'<a href="{sl(s["slug"])}"{cu(sl(s["slug"]))}>{e(s["short"])}</a>' for s in SOLUTIONS)
+    m_f = "".join(f'<a href="{fl(f["slug"])}"{cu(fl(f["slug"]))}>{e(f["short"])}</a>' for f in FEATURES)
+    m_s = "".join(f'<a href="{sl(s["slug"])}"{cu(sl(s["slug"]))}>{e(s["short"])}</a>' for s in SOLUTIONS)
     return f'''<a href="#main" class="skip">Saltar al contenido</a>
 <a href="/" class="logo" aria-label="Vecinoo">vecin{RINGS}</a>
 <header class="nav" id="nav">
   <nav class="nav-pill" aria-label="Principal">
-    <div class="dd"><a href="/funciones" class="dd-t" aria-haspopup="true">Funciones</a><div class="dd-p">{feats}</div></div>
-    <div class="dd"><a href="{sl('administradores-de-residenciales')}" class="dd-t" aria-haspopup="true">Soluciones</a><div class="dd-p">{sols}</div></div>
-    <a href="/precios">Precio</a>
-    <a href="/ayuda">Ayuda</a>
+    <div class="dd"><a href="/funciones" class="dd-t" aria-haspopup="true"{cu("/funciones", "/funciones")}>Funciones</a><div class="dd-p">{feats}</div></div>
+    <div class="dd"><a href="{sl('administradores-de-residenciales')}" class="dd-t" aria-haspopup="true"{cu("", "/soluciones")}>Soluciones</a><div class="dd-p">{sols}</div></div>
+    <a href="/precios"{cu("/precios")}>Precio</a>
+    <a href="/ayuda"{cu("/ayuda", "/ayuda")}>Ayuda</a>
     <a href="/#demo" class="cta">Solicitar demo</a>
   </nav>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
@@ -41,7 +44,7 @@ def nav_html():
     <p class="mnav-h">Funciones</p>{m_f}
     <p class="mnav-h">Soluciones</p>{m_s}
     <p class="mnav-h">Más</p>
-    <a href="/precios">Precio</a><a href="/preguntas-frecuentes">Preguntas frecuentes</a><a href="/ayuda">Centro de ayuda</a>
+    <a href="/precios"{cu("/precios")}>Precio</a><a href="/preguntas-frecuentes"{cu("/preguntas-frecuentes")}>Preguntas frecuentes</a><a href="/ayuda"{cu("/ayuda", "/ayuda")}>Centro de ayuda</a>
     <a href="/#demo" class="btn mnav-cta">Solicitar demo {ARR}</a>
   </div>
 </div>'''
@@ -122,7 +125,7 @@ def page(title, desc, path, main, ld=None, image="/images/og-image.png"):
 <body class="legal site">
 
 <div class="grain" aria-hidden="true"></div>
-{nav_html()}
+{nav_html(path)}
 
 <main id="main">
 {main}
@@ -366,7 +369,7 @@ def patch_existing():
     for f in ["index.html", "terminos.html", "privacidad.html", "eliminar-datos.html"]:
         p = os.path.join(ROOT, f)
         s = open(p, encoding="utf-8").read()
-        s = re.sub(r'(?:<a href="#main" class="skip">[^<]*</a>\s*)?<a href="[^"]*" class="logo" aria-label="Vecinoo">.*?</header>(\s*<div class="mnav".*?</div>\s*</div>)?', lambda m: nav_html(), s, count=1, flags=re.S)
+        s = re.sub(r'(?:<a href="#main" class="skip">[^<]*</a>\s*)?<a href="[^"]*" class="logo" aria-label="Vecinoo">.*?</header>(\s*<div class="mnav".*?</div>\s*</div>)?', lambda m: nav_html("/" + f[:-5]), s, count=1, flags=re.S)
         s = re.sub(r'<footer class="footer">.*?</footer>', lambda m: footer_html(), s, count=1, flags=re.S)
         s = re.sub(r'<main(?! id)', '<main id="main"', s, count=1)
         if "/site.css" not in s:

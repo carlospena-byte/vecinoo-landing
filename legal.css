@@ -44,7 +44,7 @@ body.legal { background: var(--paper); }
 .l-section a:hover, .info-foot a:hover { text-decoration-color: var(--forest); }
 
 .l-related { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-.r-card { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 170px; padding: 26px; border-radius: 26px; background: var(--sage); font: 600 24px/1.1 var(--display); letter-spacing: -.04em; transition: transform .45s var(--ease); }
+.r-card { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; min-height: 0; padding: 22px 24px 24px; border-radius: 26px; background: var(--sage); font: 600 24px/1.1 var(--display); letter-spacing: -.04em; transition: transform .45s var(--ease); }
 .r-card:nth-child(2) { background: var(--lav); }
 .r-card span { font: 500 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
 .r-card:active { transform: scale(.98); }
