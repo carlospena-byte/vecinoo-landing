@@ -46,7 +46,7 @@ body.legal { background: var(--paper); }
 .l-related { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
 .r-card { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 170px; padding: 26px; border-radius: 26px; background: var(--sage); font: 600 24px/1.1 var(--display); letter-spacing: -.04em; transition: transform .45s var(--ease); }
 .r-card:nth-child(2) { background: var(--lav); }
-.r-card span { font: 500 11px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.r-card span { font: 500 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
 .r-card:active { transform: scale(.98); }
 @media (hover: hover) { .r-card:hover { transform: translateY(-5px); } }
 
@@ -75,13 +75,13 @@ body.legal { background: var(--paper); }
 .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field.wide { grid-column: 1 / -1; }
-.field span { font: 500 11px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.field span { font: 500 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 .field input, .field select, .field textarea { width: 100%; padding: 12px 0; border: 0; border-bottom: 1.5px solid var(--line); background: transparent; border-radius: 0; font: 500 17px var(--display); color: var(--ink); outline: 0; transition: border-color .25s var(--ease); -webkit-appearance: none; appearance: none; }
 .field textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
 .field select { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%230f1a14' stroke-width='1.8'><path d='M1 1l6 6 6-6'/></svg>") right 2px center no-repeat; padding-right: 24px; }
-.field select:invalid { color: #a2a99f; }
+.field select:invalid { color: #677069; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--forest); }
-.field input::placeholder, .field textarea::placeholder { color: #a2a99f; }
+.field input::placeholder, .field textarea::placeholder { color: #677069; }
 .field:has(:user-invalid) input, .field:has(:user-invalid) select { border-color: #b3261e; }
 .check { display: flex; gap: 12px; align-items: flex-start; margin-top: 28px; font-size: 14px; line-height: 1.5; color: #3d4741; cursor: pointer; }
 .check input { margin-top: 2px; width: 20px; height: 20px; accent-color: var(--forest); flex: none; }
@@ -114,5 +114,5 @@ body.legal { background: var(--paper); }
 .field.invalid > span:first-child { color: #b3261e; }
 @keyframes ferr-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-.field select:has(option[value=""]:checked) { color: #a2a99f; }
+.field select:has(option[value=""]:checked) { color: #677069; }
 .field select option { color: var(--ink); }

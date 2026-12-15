@@ -24,7 +24,8 @@ def nav_html():
     sols = "".join(f'<a href="{sl(s["slug"])}">{e(s["short"])}</a>' for s in SOLUTIONS)
     m_f = "".join(f'<a href="{fl(f["slug"])}">{e(f["short"])}</a>' for f in FEATURES)
     m_s = "".join(f'<a href="{sl(s["slug"])}">{e(s["short"])}</a>' for s in SOLUTIONS)
-    return f'''<a href="/" class="logo" aria-label="Vecinoo">vecin{RINGS}</a>
+    return f'''<a href="#main" class="skip">Saltar al contenido</a>
+<a href="/" class="logo" aria-label="Vecinoo">vecin{RINGS}</a>
 <header class="nav" id="nav">
   <nav class="nav-pill" aria-label="Principal">
     <div class="dd"><a href="/funciones" class="dd-t" aria-haspopup="true">Funciones</a><div class="dd-p">{feats}</div></div>
@@ -123,7 +124,7 @@ def page(title, desc, path, main, ld=None, image="/images/og-image.png"):
 <div class="grain" aria-hidden="true"></div>
 {nav_html()}
 
-<main>
+<main id="main">
 {main}
 </main>
 
@@ -365,8 +366,9 @@ def patch_existing():
     for f in ["index.html", "terminos.html", "privacidad.html", "eliminar-datos.html"]:
         p = os.path.join(ROOT, f)
         s = open(p, encoding="utf-8").read()
-        s = re.sub(r'<a href="[^"]*" class="logo" aria-label="Vecinoo">.*?</header>(\s*<div class="mnav".*?</div>\s*</div>)?', lambda m: nav_html(), s, count=1, flags=re.S)
+        s = re.sub(r'(?:<a href="#main" class="skip">[^<]*</a>\s*)?<a href="[^"]*" class="logo" aria-label="Vecinoo">.*?</header>(\s*<div class="mnav".*?</div>\s*</div>)?', lambda m: nav_html(), s, count=1, flags=re.S)
         s = re.sub(r'<footer class="footer">.*?</footer>', lambda m: footer_html(), s, count=1, flags=re.S)
+        s = re.sub(r'<main(?! id)', '<main id="main"', s, count=1)
         if "/site.css" not in s:
             s = s.replace('</head>', '<link rel="stylesheet" href="/site.css" />\n</head>', 1)
         if "/site.js" not in s:
