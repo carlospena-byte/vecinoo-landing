@@ -5,7 +5,7 @@
 :root {
   --ink: #0f1a14;
   --forest: #344f40;
-  --deep: #0c1510;
+  --deep: #344f40;
   --paper: #f3f1e8;
   --paper-2: #e9e6d9;
   --lime: #d3f26a;
@@ -116,7 +116,7 @@ a { color: inherit; text-decoration: none; }
   position: relative; display: inline-flex; align-items: center; gap: 12px; overflow: hidden;
   height: 58px; padding: 0 12px 0 28px; border-radius: 999px; border: 0; cursor: pointer;
   font: 600 15px/1 var(--display); background: var(--lime); color: var(--ink);
-  transition: transform .18s var(--ease), background .25s var(--ease);
+  transition: transform .18s var(--ease), background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
 }
 .btn:active { transform: scale(.97); }
 .btn .arr {
@@ -131,6 +131,8 @@ a { color: inherit; text-decoration: none; }
 @media (hover: hover) {
   .btn:hover .arr { transform: rotate(-45deg); }
   .btn:not(.ghost):hover { background: #e2f98d; }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .pricing .btn.ghost:hover, .demo .btn.ghost:hover, .footer .btn.ghost:hover, .phones .btn.ghost:hover, .s-dark .btn.ghost:hover { background: var(--paper); color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--paper); }
   .btn.dark:hover { background: var(--forest); }
 }
 .btn:disabled { opacity: .6; pointer-events: none; }
@@ -351,12 +353,13 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .field.wide { grid-column: 1 / -1; }
 .field span { font: 500 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 .field input, .field select {
-  width: 100%; padding: 12px 0; border: 0; border-bottom: 1.5px solid var(--line); background: transparent; border-radius: 0;
+  width: 100%; padding: 14px 16px; border: 1.5px solid #b8beb3; background: #fff; border-radius: 14px;
   font: 500 17px var(--display); color: var(--ink); outline: 0; transition: border-color .25s var(--ease);
   -webkit-appearance: none; appearance: none;
 }
-.field select { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%230f1a14' stroke-width='1.8'><path d='M1 1l6 6 6-6'/></svg>") right 2px center no-repeat; padding-right: 24px; }
-.field input:focus, .field select:focus { border-color: var(--forest); }
+.field select { background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%230f1a14' stroke-width='1.8'><path d='M1 1l6 6 6-6'/></svg>") right 16px center no-repeat; padding-right: 40px; }
+.field input:hover, .field select:hover { border-color: #8f978b; }
+.field input:focus, .field select:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(52, 79, 64, .18); }
 .field input::placeholder { color: #677069; }
 .dform .btn { margin-top: 30px; width: 100%; justify-content: space-between; background: var(--ink); color: var(--paper); }
 .dform .btn .arr { background: var(--lime); color: var(--ink); }
@@ -370,7 +373,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .footer-top a { opacity: .82; transition: opacity .2s; }
 .footer-top a:hover { opacity: 1; }
 .footer-top p { opacity: .75; }
-.mega { font: 600 clamp(90px, 21vw, 420px)/.78 var(--display); letter-spacing: -.07em; text-align: center; margin: 4vw 0 -1.4vw; color: var(--forest); user-select: none; white-space: nowrap; }
+.mega { font: 600 clamp(90px, 21vw, 420px)/.78 var(--display); letter-spacing: -.07em; text-align: center; margin: 4vw 0 -1.4vw; color: var(--paper); user-select: none; white-space: nowrap; }
 .mega { font-family: 'Manrope', sans-serif; font-weight: 600; --r2: var(--lime); }
 .mega .rg { height: .56em; }
 
@@ -448,7 +451,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .field .ferr, .check .ferr { display: block; margin-top: 2px; font: 500 12.5px/1.35 var(--display); letter-spacing: 0; text-transform: none; color: #b3261e; animation: ferr-in .25s var(--ease); }
 .check { flex-wrap: wrap; }
 .check .ferr { flex-basis: 100%; padding-left: 32px; }
-.field.invalid input, .field.invalid select, .field.invalid textarea { border-bottom-color: #b3261e; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #b3261e; }
 .field.invalid > span:first-child { color: #b3261e; }
 @keyframes ferr-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 

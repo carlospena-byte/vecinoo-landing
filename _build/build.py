@@ -61,7 +61,7 @@ def footer_html():
   <div class="wrap">
     <div class="fcols">{c}</div>
     <div class="footer-top">
-      <p>Gestión residencial, más cerca de tu comunidad.</p>
+      <p>Un residencial que funciona solo. Visitas, reservas y pagos en una sola app.</p>
       <p>© {datetime.date.today().year} Vecinoo</p>
     </div>
   </div>
