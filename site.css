@@ -370,13 +370,22 @@
 .price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 0; }
 @media (max-width: 560px) { .price-table th, .price-table td { padding: 13px 12px; font-size: 15px; } .price-table thead th { font-size: 11px; letter-spacing: .04em; } }
 
-/* ───────── Móvil: degradado crema → transparente detrás del logo y los botones ───────── */
+/* ───────── Móvil: degradado suave detrás del logo y los botones ─────────
+   Dos capas (crema y oscura) que se funden entre sí según la sección que pasa por debajo. */
 @media (max-width: 860px) {
-  .nav::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 104px; z-index: -1; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(243, 241, 232, .97) 0%, rgba(243, 241, 232, .88) 45%, rgba(243, 241, 232, 0) 100%); transition: opacity .3s var(--ease); }
-  .nav.on-dark::before { background: linear-gradient(to bottom, rgba(15, 26, 20, .94) 0%, rgba(15, 26, 20, .78) 45%, rgba(15, 26, 20, 0) 100%); }
-  .menu-open .nav::before { opacity: 0; }
+  .nav::before, .nav::after { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 128px; z-index: -1; pointer-events: none; transition: opacity .35s var(--ease); }
+  .nav::before { background: linear-gradient(to bottom, rgba(243, 241, 232, .97) 0%, rgba(243, 241, 232, .93) 18%, rgba(243, 241, 232, .82) 38%, rgba(243, 241, 232, .58) 58%, rgba(243, 241, 232, .3) 78%, rgba(243, 241, 232, .1) 92%, rgba(243, 241, 232, 0) 100%); }
+  .nav::after { opacity: 0; background: linear-gradient(to bottom, rgba(52, 79, 64, .96) 0%, rgba(52, 79, 64, .92) 18%, rgba(52, 79, 64, .8) 38%, rgba(52, 79, 64, .56) 58%, rgba(52, 79, 64, .28) 78%, rgba(52, 79, 64, .09) 92%, rgba(52, 79, 64, 0) 100%); }
+  .nav.on-dark::before { opacity: 0; }
+  .nav.on-dark::after { opacity: 1; }
+  .menu-open .nav::before, .menu-open .nav::after { opacity: 0; }
 }
 
 .footer-top a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .footer-top a:hover, .footer-top a:focus-visible { text-decoration-thickness: 2px; }
+
+/* Móvil: sobre fondos oscuros (pie, portal, precios…) la píldora del logo pasa a crema, opaca,
+   para que no se confunda con el verde del fondo ni deje ver el texto que pasa por debajo. */
+@media (max-width: 860px) {
+  body .logo.on-dark { background: var(--paper); color: var(--forest); --r2: #6f9a1c; border-color: transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
