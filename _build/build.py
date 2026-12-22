@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Genera las páginas de contenido de vecinoo.app y parchea nav/footer en las páginas existentes.
 Uso: python3 _build/build.py  (desde vecinoo-landing/)"""
-import json, os, re, html, datetime
+import json, os, re, html, datetime, subprocess
 from content import *
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -37,7 +37,7 @@ def nav_html(cur=""):
     <a href="/ayuda"{cu("/ayuda", "/ayuda")}>Ayuda</a>
     <a href="/#demo" class="cta">Solicitar demo</a>
   </nav>
-  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
 </header>
 <div class="mnav" id="mnav" hidden>
   <div class="mnav-in">
@@ -61,7 +61,7 @@ def footer_html():
   <div class="wrap">
     <div class="fcols">{c}</div>
     <div class="footer-top">
-      <p>Un residencial que funciona solo. Visitas, reservas y pagos en una sola app.</p>
+      <p>Un residencial que funciona solo. Cobros, finanzas, visitas y reservas en una sola plataforma.</p>
       <p>© {datetime.date.today().year} Vecinoo</p>
     </div>
   </div>
@@ -241,12 +241,23 @@ def help_block(slugs):
   <ul class="s-help">{li}<li><a href="/ayuda"><span>Centro de ayuda</span>Ver todas las guías<i>→</i></a></li></ul>
 </div></section>'''
 
+
+def imgsz(name):
+    """width/height reales de /images/<name> (evita saltos de layout)"""
+    fp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "images", name)
+    try:
+        out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", fp], capture_output=True, text=True).stdout
+        w = re.search(r"pixelWidth: (\d+)", out).group(1); h = re.search(r"pixelHeight: (\d+)", out).group(1)
+        return f' width="{w}" height="{h}"'
+    except Exception:
+        return ""
+
 # ───────────── Page builders ─────────────
 def build_feature(f):
     path = fl(f["slug"])
     crumbs = [("Inicio", "/"), ("Funciones", "/funciones"), (f["short"], path)]
     intro = "".join(f"<p>{e(p)}</p>" for p in f["intro"])
-    visual = f'''<div class="s-visual" style="background:{f["tone"]}"><img src="/images/{f["img"]}" alt="{e(f["img_alt"])}" loading="lazy" /></div>'''
+    visual = f'''<div class="s-visual" style="background:{f["tone"]}"><img src="/images/{f["img"]}"{imgsz(f["img"])} alt="{e(f["img_alt"])}" loading="lazy" /></div>'''
     main = hero("Funciones · " + f["short"], f["h1"], e(f["lede"]), crumbs)
     main += f'''<section class="s-sec"><div class="wrap s-feature"><div class="s-intro">{intro}</div>{visual}</div></section>'''
     main += cards_grid(f["what"], "Qué puedes <span class=\"serif\">hacer</span>", "Funcionalidad")
@@ -267,7 +278,7 @@ def build_solution(s):
     intro = "".join(f"<p>{e(p)}</p>" for p in s["intro"])
     visual = ""
     if s.get("img"):
-        visual = f'<div class="s-visual" style="background:{s["tone"]}"><img src="/images/{s["img"]}" alt="{e(s["img_alt"])}" loading="lazy" /></div>'
+        visual = f'<div class="s-visual" style="background:{s["tone"]}"><img src="/images/{s["img"]}"{imgsz(s["img"])} alt="{e(s["img_alt"])}" loading="lazy" /></div>'
     else:
         visual = f'<div class="s-visual s-visual-txt" style="background:{s["tone"]}"><p class="serif">{e(s["short"])}</p></div>'
     main = hero("Soluciones · " + s["short"], s["h1"], e(s["lede"]), crumbs)
@@ -285,11 +296,11 @@ def build_features_hub():
     path = "/funciones"
     crumbs = [("Inicio", "/"), ("Funciones", path)]
     cards = "".join(f'''<a class="hub-card" style="background:{f["tone"]}" href="{fl(f["slug"])}"><span class="s-n">{i+1:02d}</span><h3>{e(f["short"])}</h3><p>{e(f["lede"])}</p><i>Saber más →</i></a>''' for i, f in enumerate(FEATURES))
-    main = hero("Funciones", "Todo lo que hace Vecinoo por <span class=\"serif\">tu residencial</span>", "Visitas con QR, reservas de amenidades, cuotas y pagos, incidencias y comunicados. Cinco herramientas conectadas entre la administración, los residentes y la seguridad.", crumbs)
-    main += f'<section class="s-sec"><div class="wrap"><div class="hub-grid">{cards}</div></div></section>'
+    main = hero("Funciones", "Todo lo que hace Vecinoo por <span class=\"serif\">tu residencial</span>", "Visitas con QR, reservas de amenidades, cuotas y pagos, finanzas, incidencias y comunicados. Seis herramientas conectadas entre la administración, los residentes y la seguridad.", crumbs)
+    main += f'<section class="s-sec"><div class="wrap"><h2 class="sr-only">Todas las funciones</h2><div class="hub-grid">{cards}</div></div></section>'
     main += related_block(list(SOL)[:3], "s", "Encuentra tu solución")
     main += cta_band()
-    write(path, page("Funciones de Vecinoo: control de acceso, reservas, pagos e incidencias", "Conoce las funciones de Vecinoo para residenciales y condominios: visitas con QR, reservas de amenidades, cuotas y pagos, incidencias y comunicados.", path, main, [crumbs_ld(crumbs)]))
+    write(path, page("Funciones de Vecinoo: accesos, reservas, cobros y finanzas", "Conoce las funciones de Vecinoo para residenciales y condominios: visitas con QR, reservas de amenidades, cuotas y pagos, incidencias y comunicados.", path, main, [crumbs_ld(crumbs)]))
     return path
 
 def build_pricing():
@@ -327,7 +338,7 @@ def build_faq():
     main += secs
     main += help_block(["no-recibo-el-codigo-de-verificacion","como-invitar-a-una-visita","como-cancelar-o-cambiar-una-reserva"])
     main += cta_band("¿Tienes otra pregunta?", "Escríbenos a hola@vecinoo.app o solicita una demo y la resolvemos juntos.")
-    write(path, page("Preguntas frecuentes sobre Vecinoo: visitas, reservas, pagos y cuenta", "Respuestas a las preguntas más comunes sobre Vecinoo: cómo funciona el control de acceso con QR, reservas de amenidades, pagos, precio y tu cuenta.", path, main, [crumbs_ld(crumbs), faq_ld(allq)]))
+    write(path, page("Preguntas frecuentes sobre Vecinoo: visitas, reservas y pagos", "Respuestas a las preguntas más comunes sobre Vecinoo: cómo funciona el control de acceso con QR, reservas de amenidades, pagos, precio y tu cuenta.", path, main, [crumbs_ld(crumbs), faq_ld(allq)]))
     return path
 
 def build_help_hub():
@@ -404,8 +415,8 @@ def home_extras():
         s = re.sub(r'<script type="application/ld\+json" id="ld-faq">.*?</script>\n', lambda m: ld, s, flags=re.S)
     else:
         s = s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', ld + '<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
-    # "Saber más" links on the four feature cards
-    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Comunicación centralizada": "comunicados-y-anuncios", "Visibilidad para administrar": "cuotas-y-pagos"}
+    # "Saber más" links on the feature cards (Finanzas and Visibilidad link to in-page anchors set in index.html)
+    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Cobros y morosidad": "cuotas-y-pagos", "Finanzas bajo control": "finanzas-del-residencial", "Comunicación centralizada": "comunicados-y-anuncios"}
     for h, slug in links.items():
         s = re.sub(r'(<h3>' + re.escape(h) + r'</h3>.*?</ul>)(\s*<a class="more-link"[^>]*>.*?</a>)?', lambda m: m.group(1) + f'\n            <a class="more-link" href="{fl(slug)}">Saber más →</a>', s, count=1, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
