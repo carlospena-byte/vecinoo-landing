@@ -515,7 +515,7 @@ HELP = [
 # ───────────────────────── FAQ general ─────────────────────────
 FAQ_SECTIONS = [
  ("Sobre Vecinoo", [
-  ("¿Qué es Vecinoo?","Una plataforma de gestión residencial que conecta a la administración, los residentes y la seguridad. Incluye una app móvil para residentes y un portal web de administración, con visitas por QR, reservas de amenidades, incidencias, pagos y comunicados."),
+  ("¿Qué es Vecinoo?","Una plataforma de gestión residencial que conecta a la administración, los residentes y la seguridad. Incluye una app móvil para residentes y un portal web de administración, con cobros y morosidad, finanzas y reportes, visitas por QR, reservas de amenidades, incidencias y comunicados."),
   ("¿Para quién es Vecinoo?","Para residenciales, condominios, juntas directivas y empresas administradoras que quieren ordenar la gestión del día a día y mejorar la comunicación con los vecinos."),
   ("¿Qué necesito para usar Vecinoo?","La administración contrata el servicio y registra a los residentes. Los residentes usan la app con su correo y un código de verificación; los visitantes no necesitan instalar nada."),
   ("¿Funciona en iPhone y Android?","Sí, la app de residentes está pensada para iOS y Android, y el portal de administración funciona desde el navegador."),
