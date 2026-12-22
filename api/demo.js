@@ -42,7 +42,7 @@ module.exports = async (req, res) => {
     if (typeof value !== 'string' && typeof value !== 'number') {
       return res.status(400).json({ error: 'invalid_field', field: key });
     }
-    data[key] = oneLine(value).slice(0, 200);
+    data[key] = oneLine(value).slice(0, key === 'prioridad' ? 400 : 200);
     if (!data[key]) return res.status(400).json({ error: 'invalid_field', field: key });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.correo)) {

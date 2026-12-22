@@ -452,7 +452,7 @@
           <label class="field"><span>Residencial o empresa</span><input name="empresa" type="text" placeholder="Nombre de la comunidad" autocomplete="organization" required /></label>
           <label class="field"><span>Apartamentos en total</span><input name="apartamentos" type="number" min="1" inputmode="numeric" placeholder="Ej. 50" required /></label>
           <label class="field"><span>Residenciales que administras <em class="opt">(opcional)</em></span><input name="residenciales" type="number" min="1" inputmode="numeric" placeholder="Ej. 1" value="1" /></label>
-          <fieldset class="field wide chips"><legend>¿Qué necesitas mejorar primero? <em class="opt">(opcional)</em></legend><div class="pick-row"><label class="pick"><input type="radio" name="prioridad" value="Accesos y visitas" /><b>Accesos y visitas</b></label><label class="pick"><input type="radio" name="prioridad" value="Reservas de amenidades" /><b>Reservas de amenidades</b></label><label class="pick"><input type="radio" name="prioridad" value="Cobros y morosidad" /><b>Cobros y morosidad</b></label><label class="pick"><input type="radio" name="prioridad" value="Finanzas y reportes" /><b>Finanzas y reportes</b></label><label class="pick"><input type="radio" name="prioridad" value="Comunicación con residentes" /><b>Comunicación con residentes</b></label><label class="pick"><input type="radio" name="prioridad" value="Incidencias" /><b>Incidencias</b></label></div></fieldset>
+          <fieldset class="field wide chips"><legend>¿Qué necesitas mejorar? <em class="opt">(opcional, puedes elegir varias)</em></legend><div class="pick-row"><label class="pick"><input type="checkbox" name="prioridad" value="Accesos y visitas" /><b>Accesos y visitas</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Reservas de amenidades" /><b>Reservas de amenidades</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Cobros y morosidad" /><b>Cobros y morosidad</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Finanzas y reportes" /><b>Finanzas y reportes</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Comunicación con residentes" /><b>Comunicación con residentes</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Incidencias" /><b>Incidencias</b></label></div></fieldset>
         </div>
         <button type="submit" class="btn">Solicitar mi demo <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button>
         <p class="fstatus" id="form-status" role="status" aria-live="polite">Usaremos estos datos para contactarte sobre tu solicitud.</p>
@@ -581,15 +581,6 @@
   updatePricing();
 
 
-  /* Chips del formulario: se puede quitar la selección volviendo a pulsar */
-  $$('.pick input').forEach(function (r) {
-    r.addEventListener('click', function () {
-      if (r.dataset.was === '1') { r.checked = false; r.dataset.was = ''; return; }
-      $$('.pick input').forEach(function (o) { o.dataset.was = ''; });
-      r.dataset.was = '1';
-    });
-  });
-
   /* Demo form: posts to /api/demo, which emails the sales inbox via Resend. */
   var form = $('#demo-form'), status = $('#form-status'), submitBtn = $('button[type="submit"]', form);
   var toast = $('#toast'), toastTimer;
@@ -604,7 +595,7 @@
     e.preventDefault();
     if (!VForm.validate(form)) { status.textContent = 'Revisa los campos marcados en rojo.'; showToast('Revisa los campos marcados.', true); return; }
     var payload = {};
-    new FormData(form).forEach(function (v, k) { payload[k] = v; });
+    new FormData(form).forEach(function (v, k) { payload[k] = k in payload ? payload[k] + ', ' + v : v; });
     submitBtn.disabled = true;
     status.textContent = 'Enviando tu solicitud…';
     fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
