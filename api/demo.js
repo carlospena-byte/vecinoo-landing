@@ -4,10 +4,15 @@
 // RESEND_FROM_EMAIL (default hola@vecinoo.app), RESEND_FROM_NAME (default Vecinoo),
 // DEMO_TO_EMAIL (default hola@vecinoo.app).
 
-const OPTIONAL = new Set(['cargo', 'residenciales', 'prioridad']);
+const OPTIONAL = new Set(['cargo', 'residenciales', 'prioridad', 'pais', 'horario', 'zona_horaria']);
+const HORARIOS = new Set(['Cualquier momento', 'Mañana · 8:00 a 12:00', 'Tarde · 12:00 a 5:00 p. m.', 'Noche · 5:00 a 8:00 p. m.']);
 const FIELDS = [
   ['nombre', 'Nombre'],
   ['correo', 'Correo'],
+  ['telefono', 'Teléfono (internacional)'],
+  ['pais', 'País del teléfono'],
+  ['horario', 'Mejor horario de contacto'],
+  ['zona_horaria', 'Zona horaria'],
   ['cargo', 'Cargo'],
   ['empresa', 'Residencial o empresa'],
   ['apartamentos', 'Apartamentos en total'],
@@ -48,6 +53,12 @@ module.exports = async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.correo)) {
     return res.status(400).json({ error: 'invalid_field', field: 'correo' });
   }
+
+  // E.164: "+" y 7 a 15 dígitos. La validación fina (por país) ocurre en el navegador con libphonenumber.
+  if (!/^\+[1-9]\d{6,14}$/.test(data.telefono)) {
+    return res.status(400).json({ error: 'invalid_field', field: 'telefono' });
+  }
+  if (data.horario !== '—' && !HORARIOS.has(data.horario)) data.horario = '—';
 
   const from = `${process.env.RESEND_FROM_NAME || 'Vecinoo'} <${process.env.RESEND_FROM_EMAIL || 'hola@vecinoo.app'}>`;
   const to = process.env.DEMO_TO_EMAIL || 'hola@vecinoo.app';

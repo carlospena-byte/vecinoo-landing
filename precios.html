@@ -71,17 +71,47 @@
     <p class="l-lede">Todas las funciones incluidas. Sin planes, sin costo por usuario y sin costo para los residentes.</p>
     
   </div>
-</section><section class="s-sec"><div class="wrap">
-  <div class="price-simple">
-    <div class="ps-big"><b>$3.50</b><span>por apartamento al mes</span></div>
-    <ul class="ps-list"><li>Mínimo de $140 al mes por residencial</li><li>Pago anual: $35 por apartamento al año (2 meses gratis)</li><li>30 días de prueba</li><li>Onboarding y capacitación incluidos</li><li>Precios en USD; condiciones de facturación en tu propuesta</li></ul>
-    <a href="/#planes" class="btn dark">Calcular mi precio <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
-  </div></div></section><section class="s-sec">
+</section><section id="calculadora" class="s-sec calc-lite">
+    <div class="wrap">
+      <div class="cl-card">
+        <div class="cl-left">
+          <p class="eyebrow">Calculadora</p>
+          <h2>Calcula tu precio <span class="serif">al mes</span></h2>
+          <div class="cl-slider">
+            <label for="units-slider"><span>Apartamentos</span><output id="units-value" for="units-slider">60</output></label>
+            <input type="range" id="units-slider" min="40" max="400" step="10" value="60" aria-label="Número de apartamentos" />
+            <div class="calc-scale"><span>40</span><span>400</span></div>
+          </div>
+        </div>
+        <div class="cl-right" data-base="0" data-per-unit="3.50" data-min="140">
+          <p class="cl-tag">Total estimado</p>
+          <p class="cl-total"><span class="price-amount">$210.00</span><small>/ mes</small></p>
+          <p class="cl-per price-per-unit">≈ $3.50 por apartamento</p>
+          <a href="/#demo" class="btn dark">Probar 30 días <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+        </div>
+      </div>
+      <p class="cl-note">Ejemplo para <span id="units-note">60</span> apartamentos. Mínimo de $140 al mes por residencial. Con pago anual son $35 por apartamento al año (2 meses gratis). Precios en USD.</p>
+    </div>
+  </section>
+<script>
+(function () {
+  var slider = document.getElementById('units-slider'), val = document.getElementById('units-value'), note = document.getElementById('units-note');
+  var box = document.querySelector('.cl-right');
+  function money(v) { return '$' + v.toFixed(2); }
+  function update() {
+    var u = parseInt(slider.value, 10);
+    val.textContent = u; note.textContent = u;
+    slider.style.setProperty('--fill', ((u - slider.min) / (slider.max - slider.min) * 100) + '%');
+    var t = Math.max(parseFloat(box.dataset.base) + parseFloat(box.dataset.perUnit) * u, parseFloat(box.dataset.min));
+    box.querySelector('.price-amount').textContent = money(t);
+    box.querySelector('.price-per-unit').textContent = '≈ ' + money(t / u) + ' por apartamento';
+  }
+  slider.addEventListener('input', update); update();
+})();
+</script><section class="s-sec">
   <div class="wrap"><div class="s-head"><p class="eyebrow">Qué incluye</p><h2>Todo <span class="serif">incluido</span></h2></div>
   <div class="s-grid"><article class="s-card"><span class="s-n">01</span><h3>Cobros y morosidad</h3><p>Cuotas mensuales por unidad, pagos individuales, masivos o importados y unidades en mora.</p></article><article class="s-card"><span class="s-n">02</span><h3>Finanzas y reportes</h3><p>Cuentas, caja chica, gastos con aprobación, presupuesto, reportes y cierre de períodos.</p></article><article class="s-card"><span class="s-n">03</span><h3>Control de visitas con QR</h3><p>Invitaciones con enlace, accesos frecuentes y validación en portería.</p></article><article class="s-card"><span class="s-n">04</span><h3>Reservas de amenidades</h3><p>Salón social, piscina y más, con reglas, disponibilidad y aprobación.</p></article><article class="s-card"><span class="s-n">05</span><h3>Incidencias</h3><p>Reportes de los vecinos con prioridad, responsable y seguimiento hasta resolverlos.</p></article><article class="s-card"><span class="s-n">06</span><h3>Comunicados y notificaciones</h3><p>Boletines con imágenes y PDF, avisos para residentes y alertas para la administración.</p></article><article class="s-card"><span class="s-n">07</span><h3>Unidades y residentes</h3><p>Torres, pisos o bloques, residentes por unidad y usuarios con rol de propietario, administrador o seguridad.</p></article><article class="s-card"><span class="s-n">08</span><h3>Onboarding y capacitación</h3><p>Te acompañamos al empezar. Está incluido en el precio.</p></article></div></div>
-</section><section class="s-sec"><div class="wrap"><div class="s-head"><p class="eyebrow">Ejemplos</p><h2>Cuánto pagarías <span class="serif">al mes</span></h2><p class="s-sub">$3.50 por apartamento, con un mínimo de $140 al mes por residencial. Precios en USD.</p></div>
-  <div class="price-table"><table><caption class="sr-only">Precio mensual según el número de apartamentos</caption><thead><tr><th scope="col">Apartamentos</th><th scope="col">Total al mes</th><th scope="col">Por apartamento</th></tr></thead><tbody><tr><th scope="row">40</th><td>$140.00</td><td>$3.50</td></tr><tr><th scope="row">60</th><td>$210.00</td><td>$3.50</td></tr><tr><th scope="row">100</th><td>$350.00</td><td>$3.50</td></tr><tr><th scope="row">200</th><td>$700.00</td><td>$3.50</td></tr><tr><th scope="row">400</th><td>$1,400.00</td><td>$3.50</td></tr></tbody></table></div>
-  <p class="s-sub" style="margin-top:18px">Con pago anual son $35 por apartamento al año (2 meses gratis). Residentes y usuarios no tienen costo.</p></div></section><section class="s-sec"><div class="wrap"><div class="s-head"><h2>Qué hace cada función</h2></div><div class="l-related s-related"><a class="r-card" style="background:#f5d983" href="/funciones/cuotas-y-pagos"><span>Función</span>Cuotas y pagos →</a><a class="r-card" style="background:#d3f26a" href="/funciones/finanzas-del-residencial"><span>Función</span>Finanzas del residencial →</a><a class="r-card" style="background:#d3f26a" href="/funciones/control-de-acceso-con-qr"><span>Función</span>Visitas con QR →</a></div></div></section><section class="s-sec s-faq">
+</section><section class="s-sec"><div class="wrap"><div class="s-head"><h2>Qué hace cada función</h2></div><div class="l-related s-related"><a class="r-card" style="background:#f5d983" href="/funciones/cuotas-y-pagos"><span>Función</span>Cuotas y pagos →</a><a class="r-card" style="background:#d3f26a" href="/funciones/finanzas-del-residencial"><span>Función</span>Finanzas del residencial →</a><a class="r-card" style="background:#d3f26a" href="/funciones/control-de-acceso-con-qr"><span>Función</span>Visitas con QR →</a></div></div></section><section class="s-sec s-faq">
   <div class="wrap s-split">
     <div class="s-head"><p class="eyebrow">FAQ</p><h2>Preguntas sobre el precio</h2></div>
     <div class="qa-list"><details class="qa"><summary><span>¿Cuánto cuesta Vecinoo por apartamento?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>$3.50 por apartamento al mes, con todas las funciones incluidas. Hay un mínimo de $140 al mes por residencial.</p></div></details><details class="qa"><summary><span>¿Qué incluye el precio?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Cobros y morosidad, finanzas y reportes, control de visitas con QR, reservas de amenidades, incidencias, comunicados y gestión de unidades y residentes, además de onboarding y capacitación.</p></div></details><details class="qa"><summary><span>¿Hay descuento por pago anual?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Sí. Con pago anual son $35 por apartamento al año, lo que equivale a 2 meses gratis.</p></div></details><details class="qa"><summary><span>¿Cobran a los residentes o por usuario?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>No. No hay costo por usuario ni costo para los residentes.</p></div></details><details class="qa"><summary><span>¿Puedo probarlo antes?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Sí, hay 30 días de prueba.</p></div></details><details class="qa"><summary><span>¿En qué moneda se factura?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>En dólares estadounidenses (USD). Las condiciones de facturación se confirman en tu propuesta.</p></div></details></div>
