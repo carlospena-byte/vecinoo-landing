@@ -61,7 +61,7 @@ def footer_html():
   <div class="wrap">
     <div class="fcols">{c}</div>
     <div class="footer-top">
-      <p>Un residencial que funciona solo. Visitas, reservas y pagos en una sola app.</p>
+      <p>Un residencial que funciona solo. Cobros, finanzas, visitas y reservas en una sola plataforma.</p>
       <p>© {datetime.date.today().year} Vecinoo</p>
     </div>
   </div>
@@ -285,7 +285,7 @@ def build_features_hub():
     path = "/funciones"
     crumbs = [("Inicio", "/"), ("Funciones", path)]
     cards = "".join(f'''<a class="hub-card" style="background:{f["tone"]}" href="{fl(f["slug"])}"><span class="s-n">{i+1:02d}</span><h3>{e(f["short"])}</h3><p>{e(f["lede"])}</p><i>Saber más →</i></a>''' for i, f in enumerate(FEATURES))
-    main = hero("Funciones", "Todo lo que hace Vecinoo por <span class=\"serif\">tu residencial</span>", "Visitas con QR, reservas de amenidades, cuotas y pagos, incidencias y comunicados. Cinco herramientas conectadas entre la administración, los residentes y la seguridad.", crumbs)
+    main = hero("Funciones", "Todo lo que hace Vecinoo por <span class=\"serif\">tu residencial</span>", "Visitas con QR, reservas de amenidades, cuotas y pagos, finanzas, incidencias y comunicados. Seis herramientas conectadas entre la administración, los residentes y la seguridad.", crumbs)
     main += f'<section class="s-sec"><div class="wrap"><div class="hub-grid">{cards}</div></div></section>'
     main += related_block(list(SOL)[:3], "s", "Encuentra tu solución")
     main += cta_band()
@@ -404,8 +404,8 @@ def home_extras():
         s = re.sub(r'<script type="application/ld\+json" id="ld-faq">.*?</script>\n', lambda m: ld, s, flags=re.S)
     else:
         s = s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', ld + '<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
-    # "Saber más" links on the four feature cards
-    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Comunicación centralizada": "comunicados-y-anuncios", "Visibilidad para administrar": "cuotas-y-pagos"}
+    # "Saber más" links on the feature cards (Finanzas and Visibilidad link to in-page anchors set in index.html)
+    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Cobros y morosidad": "cuotas-y-pagos", "Finanzas bajo control": "finanzas-del-residencial", "Comunicación centralizada": "comunicados-y-anuncios"}
     for h, slug in links.items():
         s = re.sub(r'(<h3>' + re.escape(h) + r'</h3>.*?</ul>)(\s*<a class="more-link"[^>]*>.*?</a>)?', lambda m: m.group(1) + f'\n            <a class="more-link" href="{fl(slug)}">Saber más →</a>', s, count=1, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
