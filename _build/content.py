@@ -519,6 +519,10 @@ FAQ_SECTIONS = [
   ("¿Para quién es Vecinoo?","Para residenciales, condominios, juntas directivas y empresas administradoras que quieren ordenar la gestión del día a día y mejorar la comunicación con los vecinos."),
   ("¿Qué necesito para usar Vecinoo?","La administración contrata el servicio y registra a los residentes. Los residentes usan la app con su correo y un código de verificación; los visitantes no necesitan instalar nada."),
   ("¿Funciona en iPhone y Android?","Sí, la app de residentes está pensada para iOS y Android, y el portal de administración funciona desde el navegador."),
+  ("¿En qué países funciona Vecinoo?","Vecinoo opera desde El Salvador y puede usarse en cualquier país: el portal funciona desde el navegador y la app de residentes en iOS y Android. Los precios son en dólares estadounidenses (USD)."),
+  ("¿Cómo descargan la app mis residentes?","La app solo funciona con una invitación. Te compartimos los enlaces de descarga cuando ya creaste tu cuenta de administración en el portal, y la administración crea la invitación de cada residente. Si alguien descarga la app sin invitación, no podrá usarla."),
+  ("¿Puedo administrar varios residenciales?","Sí. Los datos de cada residencial están separados. Indícanos cuántos administras al solicitar tu demo y te mostramos cómo organizarlo."),
+  ("¿Cómo es el soporte?","El onboarding y la capacitación están incluidos. Además tienes el centro de ayuda en vecinoo.app/ayuda y puedes escribirnos a hola@vecinoo.app."),
  ]),
  ("Visitas y seguridad", [
   ("¿Cómo funciona el control de acceso con QR?","El residente invita a su visita desde la app con un enlace. El visitante completa sus datos y, al llegar, portería valida el código QR."),
@@ -530,6 +534,12 @@ FAQ_SECTIONS = [
   ("¿Puedo cancelar una reserva?","Sí, las reservas futuras se cancelan desde «Mis reservas»."),
   ("¿Cómo reporto un problema de mantenimiento?","Desde «Incidencias» en la app. Un administrador le dará seguimiento y verás su estado."),
  ]),
+ ("Cobros y finanzas", [
+  ("¿Qué puedo hacer con los cobros y la morosidad?","Generar las cuotas mensuales recurrentes por unidad, registrar pagos individuales, masivos o importados, cargar deuda anterior y ver qué unidades tienen cuotas vencidas, con la gráfica de los últimos 6 meses. Vecinoo registra y da seguimiento; no procesa los pagos."),
+  ("¿Cómo funcionan las aprobaciones de gastos?","El propietario define a partir de qué monto un gasto requiere aprobación y cuántas aprobaciones necesita antes de poder pagarse."),
+  ("¿Qué es el cierre de períodos?","Al cerrar un período, sus movimientos quedan congelados. Reabrirlo exige indicar un motivo y queda registrado en una bitácora que no se puede editar."),
+  ("¿Puedo exportar mi información?","Sí. El historial de cobros y los reportes financieros se exportan a CSV, y los reportes también se pueden imprimir."),
+ ]),
  ("Precio y contratación", [
   ("¿Cuánto cuesta Vecinoo?","Un solo precio por apartamento: $3.50 al mes con todas las funciones incluidas, con un mínimo de $140 al mes. Con pago anual son $35 por apartamento al año (2 meses gratis). Precios en USD."),
   ("¿Hay costo por usuario o para los residentes?","No. El precio es por apartamento, sin costo por usuario y sin costo para los residentes."),
@@ -537,6 +547,8 @@ FAQ_SECTIONS = [
   ("¿Incluye capacitación?","Sí, el onboarding y la capacitación están incluidos."),
  ]),
  ("Cuenta y datos", [
+  ("¿Mis datos están separados de los de otros residenciales?","Sí. Los datos de cada residencial están separados, el ingreso es con un código enviado al correo y hay roles de propietario, administrador y seguridad, con bitácora de actividad."),
+  ("¿El portal está disponible en inglés?","Sí, el portal de administración funciona en español y en inglés."),
   ("¿Cómo inicio sesión?","Con tu correo: recibes un código de 6 dígitos para verificar tu identidad. También puedes proteger la app con la biometría de tu teléfono."),
   ("¿Cómo elimino mi cuenta?","Desde tu perfil en la app o con el formulario de eliminación de datos. Pasado un mes calendario tu cuenta y tus datos se borran de forma permanente."),
   ("¿Dónde se explica el tratamiento de datos?","En la Política de privacidad y en los Términos y condiciones."),
@@ -545,7 +557,7 @@ FAQ_SECTIONS = [
 
 PRICING_FAQ = [
  ("¿Cuánto cuesta Vecinoo por apartamento?","$3.50 por apartamento al mes, con todas las funciones incluidas. Hay un mínimo de $140 al mes por residencial."),
- ("¿Qué incluye el precio?","Control de visitas con QR, gestión de apartamentos, anuncios, reservas de amenidades, incidencias, pagos y comprobantes, además de onboarding y capacitación."),
+ ("¿Qué incluye el precio?","Cobros y morosidad, finanzas y reportes, control de visitas con QR, reservas de amenidades, incidencias, comunicados y gestión de unidades y residentes, además de onboarding y capacitación."),
  ("¿Hay descuento por pago anual?","Sí. Con pago anual son $35 por apartamento al año, lo que equivale a 2 meses gratis."),
  ("¿Cobran a los residentes o por usuario?","No. No hay costo por usuario ni costo para los residentes."),
  ("¿Puedo probarlo antes?","Sí, hay 30 días de prueba."),
