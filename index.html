@@ -516,6 +516,7 @@
     logo.classList.toggle('hide', y > lastY && y > 300);
     var ly = 40, onDark = darkSecs.some(function (d) { var b = d.getBoundingClientRect(); return b.top <= ly && b.bottom >= ly; });
     logo.classList.toggle('on-dark', onDark);
+    nav.classList.toggle('on-dark', onDark);
     lastY = y;
     if (reduce) return;
     // parallax
