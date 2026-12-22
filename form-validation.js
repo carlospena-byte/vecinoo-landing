@@ -12,7 +12,7 @@
     var v = (el.value || '').trim();
     var tag = el.tagName, type = (el.type || '').toLowerCase(), name = el.name;
     if (type === 'checkbox') return el.checked ? '' : 'Debes aceptar para continuar.';
-    if (tag === 'SELECT') return el.value ? '' : 'Selecciona una opción.';
+    if (tag === 'SELECT') return el.value || !el.required ? '' : 'Selecciona una opción.';
     if (!v) return el.required ? 'Este campo es obligatorio.' : '';
     if (type === 'email' && !EMAIL.test(v)) return 'Escribe un correo válido, por ejemplo nombre@empresa.com.';
     if (type === 'number') {

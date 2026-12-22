@@ -4,6 +4,7 @@
 // RESEND_FROM_EMAIL (default hola@vecinoo.app), RESEND_FROM_NAME (default Vecinoo),
 // DEMO_TO_EMAIL (default hola@vecinoo.app).
 
+const OPTIONAL = new Set(['cargo', 'residenciales']);
 const FIELDS = [
   ['nombre', 'Nombre'],
   ['correo', 'Correo'],
@@ -37,6 +38,7 @@ module.exports = async (req, res) => {
   const data = {};
   for (const [key] of FIELDS) {
     const value = body[key];
+    if (OPTIONAL.has(key) && (value === undefined || value === null || value === '')) { data[key] = '—'; continue; }
     if (typeof value !== 'string' && typeof value !== 'number') {
       return res.status(400).json({ error: 'invalid_field', field: key });
     }

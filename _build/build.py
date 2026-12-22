@@ -394,7 +394,12 @@ def home_extras():
     s = open(p, encoding="utf-8").read()
     # FAQ section on the home
     faq = [qa for _, qs in FAQ_SECTIONS for qa in qs]
-    home_q = [faq[0], faq[4], faq[7], faq[10], faq[13], faq[14]]
+    by_q = {q: (q, a) for q, a in faq}
+    home_q = [by_q[q] for q in (
+        "¿Qué es Vecinoo?", "¿Cómo funciona el control de acceso con QR?",
+        "¿Vecinoo cobra por reservar amenidades o procesa pagos?", "¿Cuánto cuesta Vecinoo?",
+        "¿Puedo probarlo antes de contratar?", "¿En qué países funciona Vecinoo?",
+        "¿Cómo descargan la app mis residentes?", "¿Puedo administrar varios residenciales?")]
     items = "".join(f'<details class="qa"><summary><span>{e(q)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>{e(a)}</p></div></details>' for q, a in home_q)
     block = f'''<!--faq-->
   <section class="s-sec s-faq home-faq" id="preguntas">
@@ -416,7 +421,7 @@ def home_extras():
     else:
         s = s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', ld + '<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
     # "Saber más" links on the feature cards (Finanzas and Visibilidad link to in-page anchors set in index.html)
-    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Cobros y morosidad": "cuotas-y-pagos", "Finanzas bajo control": "finanzas-del-residencial", "Comunicación centralizada": "comunicados-y-anuncios"}
+    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Comunicación centralizada": "comunicados-y-anuncios"}
     for h, slug in links.items():
         s = re.sub(r'(<h3>' + re.escape(h) + r'</h3>.*?</ul>)(\s*<a class="more-link"[^>]*>.*?</a>)?', lambda m: m.group(1) + f'\n            <a class="more-link" href="{fl(slug)}">Saber más →</a>', s, count=1, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
