@@ -28,3 +28,24 @@
   }
   sy = scrollY; req();
 })();
+
+
+/* Páginas internas: el degradado del header pasa a oscuro sobre el pie y los bloques oscuros.
+   La home tiene su propia lógica (portal, precios, etc.). */
+(function () {
+  if (document.querySelector('.portal')) return;
+  var nav = document.getElementById('nav'), logo = document.querySelector('.logo');
+  var dark = Array.prototype.slice.call(document.querySelectorAll('.footer, .s-dark'));
+  if (!nav || !dark.length) return;
+  var raf = 0;
+  function update() {
+    raf = 0;
+    var on = dark.some(function (d) { var r = d.getBoundingClientRect(); return r.top <= 40 && r.bottom >= 40; });
+    nav.classList.toggle('on-dark', on);
+    if (logo) logo.classList.toggle('on-dark', on);
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(update); }
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  update();
+})();
