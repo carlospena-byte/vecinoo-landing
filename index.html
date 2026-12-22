@@ -41,6 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/intl-tel-input/css/intlTelInput.min.css" />
 <link rel="stylesheet" href="/home.css" />
 <link rel="stylesheet" href="/site.css" />
 </head>
@@ -200,84 +201,60 @@
         </div>
         <p class="lede rv" style="--d:.1s">Un solo portal web para cobrar, controlar el dinero, atender incidencias, organizar reservas y comunicarte con tus residentes. Así se ve por dentro.</p>
       </div>
-      <div class="portal-track" id="ptrack" style="--n:9">
+      <div class="portal-track" id="ptrack" style="--n:6">
         <div class="portal-pin">
           <div class="portal-grid">
             <div class="ptabs" role="group" aria-label="Ir a un módulo del portal">
               <button type="button" class="ptab" id="pt0" aria-controls="pp0" aria-current="true" data-i="0"><b>01</b><strong>Panel del día</strong><small>Pagos por validar, incidencias abiertas, visitas y reservas de hoy, más el saldo de tus cuentas. Lo que necesita tu atención, primero.</small></button>
               <button type="button" class="ptab" id="pt1" aria-controls="pp1" data-i="1"><b>02</b><strong>Cobros y morosidad</strong><small>Genera las cuotas del mes, registra o importa pagos, carga deuda anterior y ve quién está en mora, con su gráfica de los últimos 6 meses.</small></button>
-              <button type="button" class="ptab" id="pt2" aria-controls="pp2" data-i="2"><b>03</b><strong>Cuentas y caja chica</strong><small>Cuentas bancarias, efectivo y caja chica con su saldo, transferencias entre cuentas y estado de cuenta de cada una.</small></button>
-              <button type="button" class="ptab" id="pt3" aria-controls="pp3" data-i="3"><b>04</b><strong>Gastos y aprobaciones</strong><small>Registra gastos con su proveedor y categoría, compáralos con el período anterior y exige aprobación antes de pagar.</small></button>
-              <button type="button" class="ptab" id="pt4" aria-controls="pp4" data-i="4"><b>05</b><strong>Reportes y presupuesto</strong><small>Ingresos, egresos y resultado por período, por categoría y por cuenta. Contra tu presupuesto, con exportación a CSV e impresión.</small></button>
-              <button type="button" class="ptab" id="pt5" aria-controls="pp5" data-i="5"><b>06</b><strong>Visitas y accesos</strong><small>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</small></button>
-              <button type="button" class="ptab" id="pt6" aria-controls="pp6" data-i="6"><b>07</b><strong>Incidencias</strong><small>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</small></button>
-              <button type="button" class="ptab" id="pt7" aria-controls="pp7" data-i="7"><b>08</b><strong>Reservas</strong><small>Aprueba, revisa o consulta las reservas de cada espacio, filtradas por amenidad, persona, unidad o fecha.</small></button>
-              <button type="button" class="ptab" id="pt8" aria-controls="pp8" data-i="8"><b>09</b><strong>Amenidades</strong><small>Da de alta salón, piscina, gimnasio o co-working con fotos, servicios y proveedores, y actívalos o destácalos cuando quieras.</small></button>
+              <button type="button" class="ptab" id="pt2" aria-controls="pp2" data-i="2"><b>03</b><strong>Finanzas</strong><small>Cuentas bancarias, efectivo y caja chica con su saldo. Gastos con proveedor y aprobación antes de pagar, y reportes de ingresos y egresos contra tu presupuesto, con exportación a CSV.</small></button>
+              <button type="button" class="ptab" id="pt3" aria-controls="pp3" data-i="3"><b>04</b><strong>Visitas y accesos</strong><small>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</small></button>
+              <button type="button" class="ptab" id="pt4" aria-controls="pp4" data-i="4"><b>05</b><strong>Incidencias</strong><small>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</small></button>
+              <button type="button" class="ptab" id="pt5" aria-controls="pp5" data-i="5"><b>06</b><strong>Reservas y amenidades</strong><small>Da de alta salón, piscina o gimnasio con fotos y servicios, y aprueba o consulta las reservas de cada espacio por amenidad, persona, unidad o fecha.</small></button>
             </div>
             <div class="pmain">
               <div class="pview" id="pview">
                 <div class="pstrip" id="pstrip">
                 <article class="pitem" id="pp0" aria-labelledby="ph0">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 01 de 09</span><h3 id="ph0">Panel del día</h3><p>Pagos por validar, incidencias abiertas, visitas y reservas de hoy, más el saldo de tus cuentas. Lo que necesita tu atención, primero.</p><a class="plink" href="/soluciones/administradores-de-residenciales">Saber más<span class="sr-only"> sobre Panel del día</span> →</a></div>
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 01 de 06</span><h3 id="ph0">Panel del día</h3><p>Pagos por validar, incidencias abiertas, visitas y reservas de hoy, más el saldo de tus cuentas. Lo que necesita tu atención, primero.</p><a class="plink" href="/soluciones/administradores-de-residenciales">Saber más<span class="sr-only"> sobre Panel del día</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-inicio.jpg" width="2200" height="1528" alt="Panel de inicio del portal de administración con pagos por validar, incidencias, visitas, reservas y saldo total" /></div>
                   </div>
                 </article>
                 <article class="pitem" id="pp1" aria-labelledby="ph1">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 02 de 09</span><h3 id="ph1">Cobros y morosidad</h3><p>Genera las cuotas del mes, registra o importa pagos, carga deuda anterior y ve quién está en mora, con su gráfica de los últimos 6 meses.</p><a class="plink" href="/funciones/cuotas-y-pagos">Saber más<span class="sr-only"> sobre Cobros y morosidad</span> →</a></div>
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 02 de 06</span><h3 id="ph1">Cobros y morosidad</h3><p>Genera las cuotas del mes, registra o importa pagos, carga deuda anterior y ve quién está en mora, con su gráfica de los últimos 6 meses.</p><a class="plink" href="/funciones/cuotas-y-pagos">Saber más<span class="sr-only"> sobre Cobros y morosidad</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-cobros.jpg" width="2200" height="1528" alt="Módulo de cobranza con facturado, cobrado, saldo vencido y unidades en mora" loading="lazy" /></div>
                   </div>
                 </article>
                 <article class="pitem" id="pp2" aria-labelledby="ph2">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 03 de 09</span><h3 id="ph2">Cuentas y caja chica</h3><p>Cuentas bancarias, efectivo y caja chica con su saldo, transferencias entre cuentas y estado de cuenta de cada una.</p><a class="plink" href="/funciones/finanzas-del-residencial">Saber más<span class="sr-only"> sobre Cuentas y caja chica</span> →</a></div>
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 03 de 06</span><h3 id="ph2">Finanzas</h3><p>Cuentas bancarias, efectivo y caja chica con su saldo. Gastos con proveedor y aprobación antes de pagar, y reportes de ingresos y egresos contra tu presupuesto, con exportación a CSV.</p><a class="plink" href="/funciones/finanzas-del-residencial">Saber más<span class="sr-only"> sobre Finanzas</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-finanzas.jpg" width="2200" height="1528" alt="Cuentas del residencial con saldo total, cuenta de cobranza y fondo de caja chica" loading="lazy" /></div>
                   </div>
                 </article>
                 <article class="pitem" id="pp3" aria-labelledby="ph3">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 04 de 09</span><h3 id="ph3">Gastos y aprobaciones</h3><p>Registra gastos con su proveedor y categoría, compáralos con el período anterior y exige aprobación antes de pagar.</p><a class="plink" href="/funciones/finanzas-del-residencial">Saber más<span class="sr-only"> sobre Gastos y aprobaciones</span> →</a></div>
-                  <div class="pframe">
-                    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
-                    <div class="pshots"><img src="/images/admin-gastos.jpg" width="2200" height="1528" alt="Gastos del mes con gráfica acumulada y distribución por categoría" loading="lazy" /></div>
-                  </div>
-                </article>
-                <article class="pitem" id="pp4" aria-labelledby="ph4">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 05 de 09</span><h3 id="ph4">Reportes y presupuesto</h3><p>Ingresos, egresos y resultado por período, por categoría y por cuenta. Contra tu presupuesto, con exportación a CSV e impresión.</p><a class="plink" href="/funciones/finanzas-del-residencial">Saber más<span class="sr-only"> sobre Reportes y presupuesto</span> →</a></div>
-                  <div class="pframe">
-                    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
-                    <div class="pshots"><img src="/images/admin-reportes.jpg" width="2200" height="1528" alt="Reporte de ingresos, egresos y resultado con desglose por categoría" loading="lazy" /></div>
-                  </div>
-                </article>
-                <article class="pitem" id="pp5" aria-labelledby="ph5">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 06 de 09</span><h3 id="ph5">Visitas y accesos</h3><p>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</p><a class="plink" href="/funciones/control-de-acceso-con-qr">Saber más<span class="sr-only"> sobre Visitas y accesos</span> →</a></div>
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 04 de 06</span><h3 id="ph3">Visitas y accesos</h3><p>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</p><a class="plink" href="/funciones/control-de-acceso-con-qr">Saber más<span class="sr-only"> sobre Visitas y accesos</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-visitas.jpg" width="2200" height="1528" alt="Lista de visitas dentro del residencial con unidad, vigencia y acciones" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp6" aria-labelledby="ph6">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 07 de 09</span><h3 id="ph6">Incidencias</h3><p>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</p><a class="plink" href="/funciones/incidencias-y-reportes">Saber más<span class="sr-only"> sobre Incidencias</span> →</a></div>
+                <article class="pitem" id="pp4" aria-labelledby="ph4">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 05 de 06</span><h3 id="ph4">Incidencias</h3><p>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</p><a class="plink" href="/funciones/incidencias-y-reportes">Saber más<span class="sr-only"> sobre Incidencias</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-incidencias.jpg" width="2200" height="1528" alt="Incidencias en progreso con prioridad, estado y responsable asignado" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp7" aria-labelledby="ph7">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 08 de 09</span><h3 id="ph7">Reservas</h3><p>Aprueba, revisa o consulta las reservas de cada espacio, filtradas por amenidad, persona, unidad o fecha.</p><a class="plink" href="/funciones/reservas-de-amenidades">Saber más<span class="sr-only"> sobre Reservas</span> →</a></div>
+                <article class="pitem" id="pp5" aria-labelledby="ph5">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 06 de 06</span><h3 id="ph5">Reservas y amenidades</h3><p>Da de alta salón, piscina o gimnasio con fotos y servicios, y aprueba o consulta las reservas de cada espacio por amenidad, persona, unidad o fecha.</p><a class="plink" href="/funciones/reservas-de-amenidades">Saber más<span class="sr-only"> sobre Reservas y amenidades</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-reservas.jpg" width="2200" height="1528" alt="Reservas aprobadas de amenidades con fecha, horario, unidad y estado" loading="lazy" /></div>
-                  </div>
-                </article>
-                <article class="pitem" id="pp8" aria-labelledby="ph8">
-                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 09 de 09</span><h3 id="ph8">Amenidades</h3><p>Da de alta salón, piscina, gimnasio o co-working con fotos, servicios y proveedores, y actívalos o destácalos cuando quieras.</p><a class="plink" href="/funciones/reservas-de-amenidades">Saber más<span class="sr-only"> sobre Amenidades</span> →</a></div>
-                  <div class="pframe">
-                    <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
-                    <div class="pshots"><img src="/images/admin-amenidades.jpg" width="2200" height="1528" alt="Catálogo de amenidades del residencial con fotos y estado" loading="lazy" /></div>
                   </div>
                 </article>
                 </div>
@@ -435,11 +412,18 @@
       <form class="dform" id="demo-form" novalidate>
         <h3>Solicita tu demo</h3>
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" />
-        <p class="hint">Solo necesitamos lo básico; los campos opcionales puedes dejarlos vacíos.</p>
+        <p class="hint">Solo lo básico para contactarte. Si quieres darnos más contexto, despliega “Cuéntanos más”.</p>
         <div class="fgrid">
           <label class="field"><span>Nombre completo</span><input name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required /></label>
           <label class="field"><span>Correo de contacto</span><input name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required /></label>
-          <label class="field"><span>Tu cargo <em class="opt">(opcional)</em></span>
+          <div class="field phone-field"><span id="tel-label">Teléfono o WhatsApp</span><input id="telefono" name="telefono" type="tel" autocomplete="tel-national" inputmode="tel" aria-labelledby="tel-label" required /></div>
+          <label class="field"><span>Residencial o empresa</span><input name="empresa" type="text" placeholder="Nombre de la comunidad" autocomplete="organization" required /></label>
+          <label class="field"><span>Apartamentos en total</span><input name="apartamentos" type="number" min="1" inputmode="numeric" placeholder="Ej. 50" required /></label>
+          <label class="field"><span>Mejor horario <em class="opt">(tu hora)</em></span><select name="horario"><option selected>Cualquier momento</option><option>Mañana · 8:00 a 12:00</option><option>Tarde · 12:00 a 5:00 p. m.</option><option>Noche · 5:00 a 8:00 p. m.</option></select></label>
+          <details class="more">
+            <summary><span>Cuéntanos más <em class="opt">(opcional)</em></span><i aria-hidden="true"></i></summary>
+            <div class="fgrid">
+              <label class="field"><span>Tu cargo <em class="opt">(opcional)</em></span>
             <select name="cargo">
               <option value="" selected disabled>Selecciona tu cargo</option>
               <option>Administrador(a)</option>
@@ -449,10 +433,10 @@
               <option>Otro</option>
             </select>
           </label>
-          <label class="field"><span>Residencial o empresa</span><input name="empresa" type="text" placeholder="Nombre de la comunidad" autocomplete="organization" required /></label>
-          <label class="field"><span>Apartamentos en total</span><input name="apartamentos" type="number" min="1" inputmode="numeric" placeholder="Ej. 50" required /></label>
-          <label class="field"><span>Residenciales que administras <em class="opt">(opcional)</em></span><input name="residenciales" type="number" min="1" inputmode="numeric" placeholder="Ej. 1" value="1" /></label>
-          <fieldset class="field wide chips"><legend>¿Qué necesitas mejorar? <em class="opt">(opcional, puedes elegir varias)</em></legend><div class="pick-row"><label class="pick"><input type="checkbox" name="prioridad" value="Accesos y visitas" /><b>Accesos y visitas</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Reservas de amenidades" /><b>Reservas de amenidades</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Cobros y morosidad" /><b>Cobros y morosidad</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Finanzas y reportes" /><b>Finanzas y reportes</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Comunicación con residentes" /><b>Comunicación con residentes</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Incidencias" /><b>Incidencias</b></label></div></fieldset>
+              <label class="field"><span>Residenciales que administras <em class="opt">(opcional)</em></span><input name="residenciales" type="number" min="1" inputmode="numeric" placeholder="Ej. 1" value="1" /></label>
+              <fieldset class="field wide chips"><legend>¿Qué necesitas mejorar? <em class="opt">(opcional, puedes elegir varias)</em></legend><div class="pick-row"><label class="pick"><input type="checkbox" name="prioridad" value="Accesos y visitas" /><b>Accesos y visitas</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Reservas de amenidades" /><b>Reservas de amenidades</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Cobros y morosidad" /><b>Cobros y morosidad</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Finanzas y reportes" /><b>Finanzas y reportes</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Comunicación con residentes" /><b>Comunicación con residentes</b></label><label class="pick"><input type="checkbox" name="prioridad" value="Incidencias" /><b>Incidencias</b></label></div></fieldset>
+            </div>
+          </details>
         </div>
         <button type="submit" class="btn">Solicitar mi demo <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button>
         <p class="fstatus" id="form-status" role="status" aria-live="polite">Usaremos estos datos para contactarte sobre tu solicitud.</p>
@@ -475,6 +459,7 @@
   <div class="mega" aria-hidden="true">vecin<svg class="rg" viewBox="0 0 76 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="8"/><circle class="r2" cx="52" cy="24" r="20" stroke="currentColor" stroke-width="8"/></svg></div>
 </footer>
 
+<script src="/vendor/intl-tel-input/js/intlTelInputWithUtils.min.js"></script>
 <script src="/form-validation.js"></script>
 <script>
 (function () {
@@ -584,6 +569,32 @@
 
   /* Demo form: posts to /api/demo, which emails the sales inbox via Resend. */
   var form = $('#demo-form'), status = $('#form-status'), submitBtn = $('button[type="submit"]', form);
+
+  /* Teléfono: selector de país + validación con libphonenumber (intl-tel-input). */
+  var telInput = $('#telefono'), iti = null;
+  var ES = {
+    selectedCountryAriaLabel: 'Cambiar país, seleccionado ${countryName} (${dialCode})',
+    noCountrySelected: 'Selecciona el país del teléfono', countryListAriaLabel: 'Lista de países',
+    searchPlaceholder: 'Buscar país', clearSearchAriaLabel: 'Borrar búsqueda', closeCountrySelectorAriaLabel: 'Cerrar',
+    searchEmptyState: 'No se encontraron resultados',
+    searchSummaryAria: function (c) { return c === 0 ? 'No se encontraron resultados' : c === 1 ? '1 resultado' : c + ' resultados'; }
+  };
+  if (window.intlTelInput && telInput) {
+    iti = intlTelInput(telInput, {
+      initialCountry: 'sv', countryNameLocale: 'es', separateDialCode: true, strictMode: true,
+      countrySearch: true, formatAsYouType: true, matchDropdownWidth: false, containerClass: 'iti-block', uiTranslations: ES,
+      countryOrder: ['sv', 'gt', 'hn', 'ni', 'cr', 'pa', 'mx', 'co', 'us', 'es'],
+      customPlaceholder: function (example) { return 'Ej. ' + example; }
+    });
+    // Paso extra para VForm: valida con libphonenumber y devuelve el mensaje en español.
+    telInput.vcheck = function () {
+      if (iti.isValidNumber()) return '';
+      var err = iti.getValidationError(), c = iti.getSelectedCountry(), who = c ? ' de ' + c.name : '';
+      if (err === 'TOO_SHORT') return 'Al número le faltan dígitos.';
+      if (err === 'TOO_LONG') return 'El número tiene dígitos de más.';
+      return 'Escribe un teléfono válido' + who + '.';
+    };
+  }
   var toast = $('#toast'), toastTimer;
   function showToast(message, isError) {
     toast.textContent = message;
@@ -592,17 +603,23 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 6000);
   }
+  form.addEventListener('vform:result', function () { var d = $('.more', form); if (d && $('.invalid', d)) d.open = true; });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!VForm.validate(form)) { status.textContent = 'Revisa los campos marcados en rojo.'; showToast('Revisa los campos marcados.', true); return; }
     var payload = {};
     new FormData(form).forEach(function (v, k) { payload[k] = k in payload ? payload[k] + ', ' + v : v; });
+    if (iti) {
+      payload.telefono = iti.getNumber();            // E.164, ej. +50371234567
+      var sc = iti.getSelectedCountry(); payload.pais = sc ? sc.name : '';
+    }
+    try { payload.zona_horaria = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
     submitBtn.disabled = true;
     status.textContent = 'Enviando tu solicitud…';
     fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) {
         if (!r.ok) throw new Error('send_failed');
-        form.reset(); VForm.reset(form);
+        form.reset(); VForm.reset(form); if (iti) { iti.setNumber(''); iti.setSelectedCountry('sv'); }
         status.textContent = '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.';
         showToast('¡Solicitud enviada! Te contactaremos pronto.');
       }).catch(function () {

@@ -307,12 +307,44 @@ def build_pricing():
     path = "/precios"
     crumbs = [("Inicio", "/"), ("Precio", path)]
     main = hero("Precio", "Un solo precio por <span class=\"serif\">apartamento</span>", "Todas las funciones incluidas. Sin planes, sin costo por usuario y sin costo para los residentes.", crumbs, ctas=False)
-    main += '''<section class="s-sec"><div class="wrap">
-  <div class="price-simple">
-    <div class="ps-big"><b>$3.50</b><span>por apartamento al mes</span></div>
-    <ul class="ps-list"><li>Mínimo de $140 al mes por residencial</li><li>Pago anual: $35 por apartamento al año (2 meses gratis)</li><li>30 días de prueba</li><li>Onboarding y capacitación incluidos</li><li>Precios en USD; condiciones de facturación en tu propuesta</li></ul>
-    <a href="/#planes" class="btn dark">Calcular mi precio <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
-  </div></div></section>'''
+    main += '''<section id="calculadora" class="s-sec calc-lite">
+    <div class="wrap">
+      <div class="cl-card">
+        <div class="cl-left">
+          <p class="eyebrow">Calculadora</p>
+          <h2>Calcula tu precio <span class="serif">al mes</span></h2>
+          <div class="cl-slider">
+            <label for="units-slider"><span>Apartamentos</span><output id="units-value" for="units-slider">60</output></label>
+            <input type="range" id="units-slider" min="40" max="400" step="10" value="60" aria-label="Número de apartamentos" />
+            <div class="calc-scale"><span>40</span><span>400</span></div>
+          </div>
+        </div>
+        <div class="cl-right" data-base="0" data-per-unit="3.50" data-min="140">
+          <p class="cl-tag">Total estimado</p>
+          <p class="cl-total"><span class="price-amount">$210.00</span><small>/ mes</small></p>
+          <p class="cl-per price-per-unit">≈ $3.50 por apartamento</p>
+          <a href="/#demo" class="btn dark">Probar 30 días <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
+        </div>
+      </div>
+      <p class="cl-note">Ejemplo para <span id="units-note">60</span> apartamentos. Mínimo de $140 al mes por residencial. Con pago anual son $35 por apartamento al año (2 meses gratis). Precios en USD.</p>
+    </div>
+  </section>
+<script>
+(function () {
+  var slider = document.getElementById('units-slider'), val = document.getElementById('units-value'), note = document.getElementById('units-note');
+  var box = document.querySelector('.cl-right');
+  function money(v) { return '$' + v.toFixed(2); }
+  function update() {
+    var u = parseInt(slider.value, 10);
+    val.textContent = u; note.textContent = u;
+    slider.style.setProperty('--fill', ((u - slider.min) / (slider.max - slider.min) * 100) + '%');
+    var t = Math.max(parseFloat(box.dataset.base) + parseFloat(box.dataset.perUnit) * u, parseFloat(box.dataset.min));
+    box.querySelector('.price-amount').textContent = money(t);
+    box.querySelector('.price-per-unit').textContent = '≈ ' + money(t / u) + ' por apartamento';
+  }
+  slider.addEventListener('input', update); update();
+})();
+</script>'''
     main += cards_grid([
       ("Cobros y morosidad","Cuotas mensuales por unidad, pagos individuales, masivos o importados y unidades en mora."),
       ("Finanzas y reportes","Cuentas, caja chica, gastos con aprobación, presupuesto, reportes y cierre de períodos."),
@@ -323,10 +355,6 @@ def build_pricing():
       ("Unidades y residentes","Torres, pisos o bloques, residentes por unidad y usuarios con rol de propietario, administrador o seguridad."),
       ("Onboarding y capacitación","Te acompañamos al empezar. Está incluido en el precio."),
     ], "Todo <span class=\"serif\">incluido</span>", "Qué incluye")
-    rows = "".join(f'<tr><th scope="row">{n}</th><td>${max(3.5 * n, 140):,.2f}</td><td>${max(3.5 * n, 140) / n:,.2f}</td></tr>' for n in (40, 60, 100, 200, 400))
-    main += f'''<section class="s-sec"><div class="wrap"><div class="s-head"><p class="eyebrow">Ejemplos</p><h2>Cuánto pagarías <span class="serif">al mes</span></h2><p class="s-sub">$3.50 por apartamento, con un mínimo de $140 al mes por residencial. Precios en USD.</p></div>
-  <div class="price-table"><table><caption class="sr-only">Precio mensual según el número de apartamentos</caption><thead><tr><th scope="col">Apartamentos</th><th scope="col">Total al mes</th><th scope="col">Por apartamento</th></tr></thead><tbody>{rows}</tbody></table></div>
-  <p class="s-sub" style="margin-top:18px">Con pago anual son $35 por apartamento al año (2 meses gratis). Residentes y usuarios no tienen costo.</p></div></section>'''
     main += related_block(["cuotas-y-pagos", "finanzas-del-residencial", "control-de-acceso-con-qr"], "f", "Qué hace cada función")
     main += faq_block(PRICING_FAQ, "Preguntas sobre el precio")
     main += cta_band()
