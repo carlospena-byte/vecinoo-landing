@@ -369,3 +369,11 @@
 .price-table tbody th { font-weight: 600; }
 .price-table tr:last-child th, .price-table tr:last-child td { border-bottom: 0; }
 @media (max-width: 560px) { .price-table th, .price-table td { padding: 13px 12px; font-size: 15px; } .price-table thead th { font-size: 11px; letter-spacing: .04em; } }
+
+/* ───────── Móvil: degradado crema → transparente detrás del logo y los botones ───────── */
+@media (max-width: 860px) {
+  .nav::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 104px; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(243, 241, 232, .97) 0%, rgba(243, 241, 232, .88) 45%, rgba(243, 241, 232, 0) 100%); transition: opacity .3s var(--ease); }
+  .nav.on-dark::before { background: linear-gradient(to bottom, rgba(15, 26, 20, .94) 0%, rgba(15, 26, 20, .78) 45%, rgba(15, 26, 20, 0) 100%); }
+  .menu-open .nav::before { opacity: 0; }
+}
