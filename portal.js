@@ -10,9 +10,6 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mq = matchMedia('(max-width: 900px)');
 
-  function pan() {  // móvil: deja a la vista el área de contenido, sin el menú lateral de la captura
-    Array.prototype.forEach.call(document.querySelectorAll('.pshots'), function (s) { s.scrollLeft = mq.matches ? s.scrollWidth * .185 : 0; });
-  }
   function measure() {
     if (mq.matches) { view.style.height = ''; return; }
     itemH = items[0].offsetHeight;
@@ -26,8 +23,7 @@
     if (i === cur) return; cur = i;
     tabs.forEach(function (t, k) {
       var on = k === i;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
+      if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
     });
     if (list.scrollWidth > list.clientWidth) {
       var t = tabs[i];
@@ -56,15 +52,13 @@
     t.addEventListener('click', function () { go(i); });
     t.addEventListener('keydown', function (e) {
       var k = i;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') k = (i + 1) % n;
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') k = (i - 1 + n) % n;
-      else if (e.key === 'Home') k = 0;
-      else if (e.key === 'End') k = n - 1;
+      if (e.key === 'ArrowDown') k = Math.min(n - 1, i + 1);
+      else if (e.key === 'ArrowUp') k = Math.max(0, i - 1);
       else return;
       e.preventDefault(); tabs[k].focus({ preventScroll: true }); go(k);
     });
   });
-  function init() { measure(); pan(); update(); }
+  function init() { measure(); update(); }
   init();
   addEventListener('load', init);
   mq.addEventListener('change', init);

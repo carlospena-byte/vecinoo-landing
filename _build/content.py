@@ -11,7 +11,7 @@ FEATURES = [
   img_alt="Pantalla de la app de Vecinoo para invitar a una visita con FastLane",
   h1="Control de acceso y visitas con <span class=\"serif\">código QR</span>",
   meta_title="Control de acceso y visitas con QR para residenciales | Vecinoo",
-  meta_desc="Invita visitas con un enlace y QR, registra a proveedores y accesos frecuentes y mantén a portería informada. Control de acceso para residenciales y condominios.",
+  meta_desc="Invita visitas con un enlace y QR, registra proveedores y accesos frecuentes y mantén a portería informada. Control de acceso para residenciales.",
   lede="Que nadie tenga que llamar a la caseta para avisar que viene una visita. Cada residente invita desde su celular, el visitante completa sus datos con un enlace y portería valida el acceso con QR.",
   intro=[
    "Controlar quién entra al residencial suele depender de llamadas, libretas y mensajes de WhatsApp que nadie puede consultar después. Con Vecinoo, el residente crea la invitación en segundos, el visitante completa sus datos por su cuenta y la administración conserva un registro claro de cada acceso.",
@@ -55,8 +55,8 @@ FEATURES = [
   slug="reservas-de-amenidades", short="Reservas de amenidades", tone="#cfc6ee", img="mobile-amenities.png",
   img_alt="Ficha de una amenidad en la app de Vecinoo con capacidad, duración, costo y horario",
   h1="Reservas de áreas comunes y <span class=\"serif\">amenidades</span>",
-  meta_title="Reservas de amenidades y áreas comunes para residenciales | Vecinoo",
-  meta_desc="Salón social, piscina, canchas y más: cada residente reserva su espacio desde la app, con reglas, horarios y disponibilidad claros. Sin chats ni hojas de cálculo.",
+  meta_title="Reservas de amenidades y áreas comunes | Vecinoo",
+  meta_desc="Salón social, piscina, canchas y más: cada residente reserva desde la app, con reglas, horarios y disponibilidad claros. Sin chats ni hojas de cálculo.",
   lede="El salón social, la piscina o la cancha dejan de gestionarse por chat. El residente ve la disponibilidad, las reglas y el costo, elige su horario y recibe la confirmación en la misma app.",
   intro=[
    "Las reservas de áreas comunes generan más fricción de la que merecen: mensajes cruzados, dos vecinos con el mismo horario y una administración que debe recordar quién pidió qué. Vecinoo centraliza todo en un solo flujo.",
@@ -100,8 +100,8 @@ FEATURES = [
   slug="cuotas-y-pagos", short="Cuotas y pagos", tone="#f5d983", img="mobile-home.png",
   img_alt="Pantalla de inicio de la app de Vecinoo con el estado de cuotas al día",
   h1="Cuotas de mantenimiento, pagos y <span class=\"serif\">comprobantes</span>",
-  meta_title="Cuotas de mantenimiento y pagos de condominio con comprobantes | Vecinoo",
-  meta_desc="Lleva el seguimiento de las cuotas del residencial: cada residente ve lo que debe y lo que ya pagó, y la administración valida pagos y comprobantes en un solo lugar.",
+  meta_title="Cuotas de mantenimiento y pagos de condominio | Vecinoo",
+  meta_desc="Cada residente ve lo que debe y lo que ya pagó, y la administración valida pagos y comprobantes de las cuotas del residencial en un solo lugar.",
   lede="Cada vecino ve de un vistazo si está al día. La administración valida pagos y comprobantes sin perseguirlos por mensajes y sin perder el historial en hojas de cálculo.",
   intro=[
    "Cobrar cuotas de mantenimiento suele significar comprobantes enviados por chat, hojas de cálculo desactualizadas y vecinos que no saben si su pago llegó. Vecinoo ordena ese seguimiento para ambas partes.",
@@ -143,8 +143,8 @@ FEATURES = [
   slug="finanzas-del-residencial", short="Finanzas del residencial", tone="#d3f26a", img="admin-gastos.jpg",
   img_alt="Portal de Vecinoo con los gastos del mes, su gráfica acumulada y la distribución por categoría",
   h1="Finanzas del residencial: cuentas, gastos y <span class=\"serif\">reportes</span>",
-  meta_title="Finanzas para residenciales: cuentas, gastos, presupuesto y reportes | Vecinoo",
-  meta_desc="Lleva las cuentas del residencial en un solo lugar: saldos, caja chica, gastos con proveedores, aprobaciones, presupuesto, cierre de períodos y reportes que se exportan a CSV.",
+  meta_title="Finanzas del residencial: gastos, presupuesto, reportes | Vecinoo",
+  meta_desc="Cuentas, saldos, caja chica, gastos con proveedores, aprobaciones, presupuesto, cierre de períodos y reportes exportables a CSV, en un solo lugar.",
   lede="Saber cuánto hay, en qué se gastó y qué queda por pagar no debería requerir una hoja de cálculo por mes. El portal de Vecinoo lleva las cuentas del residencial y lo explica con reportes claros.",
   intro=[
    "Administrar el dinero de una comunidad suele repartirse entre el banco, una caja con efectivo y un archivo que solo entiende quien lo armó. Cuando la junta pregunta en qué se fue el mes, armar la respuesta toma horas.",
@@ -282,8 +282,8 @@ SOLUTIONS = [
  dict(
   slug="administradores-de-residenciales", short="Administradores de residenciales", tone="#d3f26a",
   h1="Software para <span class=\"serif\">administrar</span> un residencial",
-  meta_title="Software para administradores de residenciales y condominios | Vecinoo",
-  meta_desc="Centraliza cobros, finanzas, visitas, reservas, incidencias y comunicados de tu residencial en un portal web y una app para residentes. Menos mensajes, más control.",
+  meta_title="Software para administradores de residenciales | Vecinoo",
+  meta_desc="Centraliza cobros, finanzas, visitas, reservas, incidencias y comunicados en un portal web y una app para residentes. Menos mensajes, más control.",
   lede="Tu día a día no debería depender de contestar mensajes. Vecinoo reúne cobros, finanzas, visitas, reservas, incidencias y comunicados en un portal web claro y una app que tus residentes sí quieren usar.",
   intro=[
    "Administrar un residencial implica atender a muchas personas con las mismas preguntas: quién puede entrar, qué horarios hay, cuánto se debe, qué pasó con ese reporte. Si cada respuesta vive en un chat distinto, la carga se multiplica.",
@@ -309,7 +309,7 @@ SOLUTIONS = [
  dict(
   slug="juntas-directivas-y-condominios", short="Juntas directivas", tone="#cfc6ee",
   h1="Visibilidad para la <span class=\"serif\">junta directiva</span> y el condominio",
-  meta_title="App para juntas directivas y condominios: visibilidad y control | Vecinoo",
+  meta_title="App para juntas directivas de condominios | Vecinoo",
   meta_desc="Conoce la actividad del residencial, el estado de las cuotas y las incidencias abiertas. Decide con información clara en lugar de reportes manuales.",
   lede="Quien toma decisiones por la comunidad necesita ver qué pasa sin tener que pedírselo a nadie. Vecinoo muestra la actividad del residencial y lo que requiere atención.",
   intro=[
@@ -354,7 +354,7 @@ SOLUTIONS = [
   slug="app-para-residentes", short="App para residentes", tone="#dde8d6", img="phones.png",
   img_alt="App de residentes de Vecinoo: inicio y lista de visitas",
   h1="Una app para <span class=\"serif\">vivir</span> mejor en tu residencial",
-  meta_title="App para residentes de condominios: visitas, reservas y avisos | Vecinoo",
+  meta_title="App para residentes: visitas, reservas y avisos | Vecinoo",
   meta_desc="Invita visitas, reserva el salón social, reporta incidencias y entérate de los avisos de tu comunidad desde el celular. La app de Vecinoo para residentes.",
   lede="Lo cotidiano se resuelve desde el celular: invitar a alguien, reservar el salón, avisar de un problema o saber si estás al día con tus cuotas.",
   intro=[
@@ -448,7 +448,7 @@ HELP = [
   related=["no-puedo-reservar-mi-horario-esta-ocupado","sin-conexion-o-sesion-expirada"]),
  dict(slug="no-puedo-reservar-mi-horario-esta-ocupado", cat="Reservas",
   q="No puedo reservar: el horario está ocupado o la fecha está cerrada",
-  meta_title="Error al reservar una amenidad en Vecinoo: horario ocupado o fecha cerrada",
+  meta_title="Error al reservar: horario ocupado o fecha cerrada",
   meta_desc="Si la app dice que otra reserva ocupa tu horario, la fecha está cerrada o pasó, aquí cómo elegir otra opción sin perder tus notas.",
   answer="Si otra reserva ocupa el horario, la app te lo avisa y conserva tus notas. Lo mismo ocurre si la fecha está cerrada o ya pasó.",
   steps=[

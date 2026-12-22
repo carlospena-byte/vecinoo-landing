@@ -11,7 +11,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Vecinoo — Administración residencial, sin complicaciones</title>
-<meta name="description" content="Vecinoo es la plataforma para administrar un residencial: cobros y morosidad, finanzas y reportes, visitas con QR, reservas de amenidades, incidencias y comunicados, en un mismo lugar." />
+<meta name="description" content="Plataforma para administrar tu residencial: cobros y morosidad, finanzas, visitas con QR, reservas, incidencias y comunicados en un mismo lugar." />
 <meta name="keywords" content="administración residencial, software para condominios, control de acceso residencial, visitas con QR, reservas de amenidades, app para residentes, gestión de residenciales, Vecinoo" />
 <meta name="author" content="Vecinoo" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -65,7 +65,7 @@
     <a href="/ayuda">Ayuda</a>
     <a href="/#demo" class="cta">Solicitar demo</a>
   </nav>
-  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
 </header>
 <div class="mnav" id="mnav" hidden>
   <div class="mnav-in">
@@ -139,78 +139,78 @@
       <div class="portal-track" id="ptrack" style="--n:9">
         <div class="portal-pin">
           <div class="portal-grid">
-            <div class="ptabs" role="tablist" aria-label="Módulos del portal" aria-orientation="vertical">
-              <button class="ptab" role="tab" id="pt0" aria-selected="true" aria-controls="pp0" tabindex="0" data-i="0"><b>01</b><strong>Panel del día</strong><small>Pagos por validar, incidencias abiertas, visitas y reservas de hoy, más el saldo de tus cuentas. Lo que necesita tu atención, primero.</small></button>
-              <button class="ptab" role="tab" id="pt1" aria-selected="false" aria-controls="pp1" tabindex="-1" data-i="1"><b>02</b><strong>Cobros y morosidad</strong><small>Genera las cuotas del mes, registra o importa pagos, carga deuda anterior y ve quién está en mora, con su gráfica de los últimos 6 meses.</small></button>
-              <button class="ptab" role="tab" id="pt2" aria-selected="false" aria-controls="pp2" tabindex="-1" data-i="2"><b>03</b><strong>Cuentas y caja chica</strong><small>Cuentas bancarias, efectivo y caja chica con su saldo, transferencias entre cuentas y estado de cuenta de cada una.</small></button>
-              <button class="ptab" role="tab" id="pt3" aria-selected="false" aria-controls="pp3" tabindex="-1" data-i="3"><b>04</b><strong>Gastos y aprobaciones</strong><small>Registra gastos con su proveedor y categoría, compáralos con el período anterior y exige aprobación antes de pagar.</small></button>
-              <button class="ptab" role="tab" id="pt4" aria-selected="false" aria-controls="pp4" tabindex="-1" data-i="4"><b>05</b><strong>Reportes y presupuesto</strong><small>Ingresos, egresos y resultado por período, por categoría y por cuenta. Contra tu presupuesto, con exportación a CSV e impresión.</small></button>
-              <button class="ptab" role="tab" id="pt5" aria-selected="false" aria-controls="pp5" tabindex="-1" data-i="5"><b>06</b><strong>Visitas y accesos</strong><small>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</small></button>
-              <button class="ptab" role="tab" id="pt6" aria-selected="false" aria-controls="pp6" tabindex="-1" data-i="6"><b>07</b><strong>Incidencias</strong><small>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</small></button>
-              <button class="ptab" role="tab" id="pt7" aria-selected="false" aria-controls="pp7" tabindex="-1" data-i="7"><b>08</b><strong>Reservas</strong><small>Aprueba, revisa o consulta las reservas de cada espacio, filtradas por amenidad, persona, unidad o fecha.</small></button>
-              <button class="ptab" role="tab" id="pt8" aria-selected="false" aria-controls="pp8" tabindex="-1" data-i="8"><b>09</b><strong>Amenidades</strong><small>Da de alta salón, piscina, gimnasio o co-working con fotos, servicios y proveedores, y actívalos o destácalos cuando quieras.</small></button>
+            <div class="ptabs" role="group" aria-label="Ir a un módulo del portal">
+              <button type="button" class="ptab" id="pt0" aria-controls="pp0" aria-current="true" data-i="0"><b>01</b><strong>Panel del día</strong><small>Pagos por validar, incidencias abiertas, visitas y reservas de hoy, más el saldo de tus cuentas. Lo que necesita tu atención, primero.</small></button>
+              <button type="button" class="ptab" id="pt1" aria-controls="pp1" data-i="1"><b>02</b><strong>Cobros y morosidad</strong><small>Genera las cuotas del mes, registra o importa pagos, carga deuda anterior y ve quién está en mora, con su gráfica de los últimos 6 meses.</small></button>
+              <button type="button" class="ptab" id="pt2" aria-controls="pp2" data-i="2"><b>03</b><strong>Cuentas y caja chica</strong><small>Cuentas bancarias, efectivo y caja chica con su saldo, transferencias entre cuentas y estado de cuenta de cada una.</small></button>
+              <button type="button" class="ptab" id="pt3" aria-controls="pp3" data-i="3"><b>04</b><strong>Gastos y aprobaciones</strong><small>Registra gastos con su proveedor y categoría, compáralos con el período anterior y exige aprobación antes de pagar.</small></button>
+              <button type="button" class="ptab" id="pt4" aria-controls="pp4" data-i="4"><b>05</b><strong>Reportes y presupuesto</strong><small>Ingresos, egresos y resultado por período, por categoría y por cuenta. Contra tu presupuesto, con exportación a CSV e impresión.</small></button>
+              <button type="button" class="ptab" id="pt5" aria-controls="pp5" data-i="5"><b>06</b><strong>Visitas y accesos</strong><small>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</small></button>
+              <button type="button" class="ptab" id="pt6" aria-controls="pp6" data-i="6"><b>07</b><strong>Incidencias</strong><small>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</small></button>
+              <button type="button" class="ptab" id="pt7" aria-controls="pp7" data-i="7"><b>08</b><strong>Reservas</strong><small>Aprueba, revisa o consulta las reservas de cada espacio, filtradas por amenidad, persona, unidad o fecha.</small></button>
+              <button type="button" class="ptab" id="pt8" aria-controls="pp8" data-i="8"><b>09</b><strong>Amenidades</strong><small>Da de alta salón, piscina, gimnasio o co-working con fotos, servicios y proveedores, y actívalos o destácalos cuando quieras.</small></button>
             </div>
             <div class="pmain">
               <div class="pview" id="pview">
                 <div class="pstrip" id="pstrip">
-                <article class="pitem" id="pp0" role="tabpanel" aria-labelledby="pt0">
-                  <div class="pdesc"><h3>Panel del día</h3><p>Pagos por validar, incidencias abiertas, visitas y reservas de hoy, más el saldo de tus cuentas. Lo que necesita tu atención, primero.</p></div>
+                <article class="pitem" id="pp0" aria-labelledby="ph0">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 01 de 09</span><h3 id="ph0">Panel del día</h3><p>Pagos por validar, incidencias abiertas, visitas y reservas de hoy, más el saldo de tus cuentas. Lo que necesita tu atención, primero.</p><a class="plink" href="/soluciones/administradores-de-residenciales">Saber más<span class="sr-only"> sobre Panel del día</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-inicio.jpg" width="2200" height="1528" alt="Panel de inicio del portal de administración con pagos por validar, incidencias, visitas, reservas y saldo total" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp1" role="tabpanel" aria-labelledby="pt1">
-                  <div class="pdesc"><h3>Cobros y morosidad</h3><p>Genera las cuotas del mes, registra o importa pagos, carga deuda anterior y ve quién está en mora, con su gráfica de los últimos 6 meses.</p></div>
+                <article class="pitem" id="pp1" aria-labelledby="ph1">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 02 de 09</span><h3 id="ph1">Cobros y morosidad</h3><p>Genera las cuotas del mes, registra o importa pagos, carga deuda anterior y ve quién está en mora, con su gráfica de los últimos 6 meses.</p><a class="plink" href="/funciones/cuotas-y-pagos">Saber más<span class="sr-only"> sobre Cobros y morosidad</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-cobros.jpg" width="2200" height="1528" alt="Módulo de cobranza con facturado, cobrado, saldo vencido y unidades en mora" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp2" role="tabpanel" aria-labelledby="pt2">
-                  <div class="pdesc"><h3>Cuentas y caja chica</h3><p>Cuentas bancarias, efectivo y caja chica con su saldo, transferencias entre cuentas y estado de cuenta de cada una.</p></div>
+                <article class="pitem" id="pp2" aria-labelledby="ph2">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 03 de 09</span><h3 id="ph2">Cuentas y caja chica</h3><p>Cuentas bancarias, efectivo y caja chica con su saldo, transferencias entre cuentas y estado de cuenta de cada una.</p><a class="plink" href="/funciones/finanzas-del-residencial">Saber más<span class="sr-only"> sobre Cuentas y caja chica</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-finanzas.jpg" width="2200" height="1528" alt="Cuentas del residencial con saldo total, cuenta de cobranza y fondo de caja chica" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp3" role="tabpanel" aria-labelledby="pt3">
-                  <div class="pdesc"><h3>Gastos y aprobaciones</h3><p>Registra gastos con su proveedor y categoría, compáralos con el período anterior y exige aprobación antes de pagar.</p></div>
+                <article class="pitem" id="pp3" aria-labelledby="ph3">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 04 de 09</span><h3 id="ph3">Gastos y aprobaciones</h3><p>Registra gastos con su proveedor y categoría, compáralos con el período anterior y exige aprobación antes de pagar.</p><a class="plink" href="/funciones/finanzas-del-residencial">Saber más<span class="sr-only"> sobre Gastos y aprobaciones</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-gastos.jpg" width="2200" height="1528" alt="Gastos del mes con gráfica acumulada y distribución por categoría" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp4" role="tabpanel" aria-labelledby="pt4">
-                  <div class="pdesc"><h3>Reportes y presupuesto</h3><p>Ingresos, egresos y resultado por período, por categoría y por cuenta. Contra tu presupuesto, con exportación a CSV e impresión.</p></div>
+                <article class="pitem" id="pp4" aria-labelledby="ph4">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 05 de 09</span><h3 id="ph4">Reportes y presupuesto</h3><p>Ingresos, egresos y resultado por período, por categoría y por cuenta. Contra tu presupuesto, con exportación a CSV e impresión.</p><a class="plink" href="/funciones/finanzas-del-residencial">Saber más<span class="sr-only"> sobre Reportes y presupuesto</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-reportes.jpg" width="2200" height="1528" alt="Reporte de ingresos, egresos y resultado con desglose por categoría" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp5" role="tabpanel" aria-labelledby="pt5">
-                  <div class="pdesc"><h3>Visitas y accesos</h3><p>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</p></div>
+                <article class="pitem" id="pp5" aria-labelledby="ph5">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 06 de 09</span><h3 id="ph5">Visitas y accesos</h3><p>Quién está dentro, qué visitas vienen, historial y accesos frecuentes. Busca por visitante, unidad o placa y registra la salida.</p><a class="plink" href="/funciones/control-de-acceso-con-qr">Saber más<span class="sr-only"> sobre Visitas y accesos</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-visitas.jpg" width="2200" height="1528" alt="Lista de visitas dentro del residencial con unidad, vigencia y acciones" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp6" role="tabpanel" aria-labelledby="pt6">
-                  <div class="pdesc"><h3>Incidencias</h3><p>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</p></div>
+                <article class="pitem" id="pp6" aria-labelledby="ph6">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 07 de 09</span><h3 id="ph6">Incidencias</h3><p>Cada reporte con su prioridad, categoría y responsable, y su avance de nueva a cerrada. Sin perder nada en un chat.</p><a class="plink" href="/funciones/incidencias-y-reportes">Saber más<span class="sr-only"> sobre Incidencias</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-incidencias.jpg" width="2200" height="1528" alt="Incidencias en progreso con prioridad, estado y responsable asignado" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp7" role="tabpanel" aria-labelledby="pt7">
-                  <div class="pdesc"><h3>Reservas</h3><p>Aprueba, revisa o consulta las reservas de cada espacio, filtradas por amenidad, persona, unidad o fecha.</p></div>
+                <article class="pitem" id="pp7" aria-labelledby="ph7">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 08 de 09</span><h3 id="ph7">Reservas</h3><p>Aprueba, revisa o consulta las reservas de cada espacio, filtradas por amenidad, persona, unidad o fecha.</p><a class="plink" href="/funciones/reservas-de-amenidades">Saber más<span class="sr-only"> sobre Reservas</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-reservas.jpg" width="2200" height="1528" alt="Reservas aprobadas de amenidades con fecha, horario, unidad y estado" loading="lazy" /></div>
                   </div>
                 </article>
-                <article class="pitem" id="pp8" role="tabpanel" aria-labelledby="pt8">
-                  <div class="pdesc"><h3>Amenidades</h3><p>Da de alta salón, piscina, gimnasio o co-working con fotos, servicios y proveedores, y actívalos o destácalos cuando quieras.</p></div>
+                <article class="pitem" id="pp8" aria-labelledby="ph8">
+                  <div class="pdesc"><span class="pnum" aria-hidden="true">Módulo 09 de 09</span><h3 id="ph8">Amenidades</h3><p>Da de alta salón, piscina, gimnasio o co-working con fotos, servicios y proveedores, y actívalos o destácalos cuando quieras.</p><a class="plink" href="/funciones/reservas-de-amenidades">Saber más<span class="sr-only"> sobre Amenidades</span> →</a></div>
                   <div class="pframe">
                     <div class="pbar" aria-hidden="true"><i></i><i></i><i></i></div>
                     <div class="pshots"><img src="/images/admin-amenidades.jpg" width="2200" height="1528" alt="Catálogo de amenidades del residencial con fotos y estado" loading="lazy" /></div>
