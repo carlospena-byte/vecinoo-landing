@@ -192,7 +192,7 @@ def faq_block(faq, title="Preguntas frecuentes", sub=None):
   </div>
 </section>'''
 
-def cta_band(title="Una demo con tu comunidad en mente.", text="Cuéntanos qué administras y qué necesitas mejorar. Te mostramos los flujos que tienen sentido para ti."):
+def cta_band(title="Una demo con tu comunidad en mente.", text="Cuéntanos qué administras y qué necesitas mejorar. Te mostramos los flujos que tienen sentido para ti. Incluye 30 días de prueba."):
     return f'''<section class="s-band">
   <div class="wrap s-band-in">
     <div><h2>{title}</h2><p>{text}</p></div>
@@ -314,16 +314,23 @@ def build_pricing():
     <a href="/#planes" class="btn dark">Calcular mi precio <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></a>
   </div></div></section>'''
     main += cards_grid([
+      ("Cobros y morosidad","Cuotas mensuales por unidad, pagos individuales, masivos o importados y unidades en mora."),
+      ("Finanzas y reportes","Cuentas, caja chica, gastos con aprobación, presupuesto, reportes y cierre de períodos."),
       ("Control de visitas con QR","Invitaciones con enlace, accesos frecuentes y validación en portería."),
-      ("Gestión de apartamentos","Unidades, residentes y tipos de unidad de tu residencial."),
-      ("Anuncios y comunicados","Boletines y avisos oficiales para toda la comunidad."),
-      ("Reservas de amenidades","Salón social, piscina y más, con reglas y disponibilidad."),
-      ("Incidencias","Reportes de los vecinos con seguimiento hasta resolverlos."),
-      ("Pagos y comprobantes","Seguimiento de cuotas y validación de comprobantes."),
+      ("Reservas de amenidades","Salón social, piscina y más, con reglas, disponibilidad y aprobación."),
+      ("Incidencias","Reportes de los vecinos con prioridad, responsable y seguimiento hasta resolverlos."),
+      ("Comunicados y notificaciones","Boletines con imágenes y PDF, avisos para residentes y alertas para la administración."),
+      ("Unidades y residentes","Torres, pisos o bloques, residentes por unidad y usuarios con rol de propietario, administrador o seguridad."),
+      ("Onboarding y capacitación","Te acompañamos al empezar. Está incluido en el precio."),
     ], "Todo <span class=\"serif\">incluido</span>", "Qué incluye")
+    rows = "".join(f'<tr><th scope="row">{n}</th><td>${max(3.5 * n, 140):,.2f}</td><td>${max(3.5 * n, 140) / n:,.2f}</td></tr>' for n in (40, 60, 100, 200, 400))
+    main += f'''<section class="s-sec"><div class="wrap"><div class="s-head"><p class="eyebrow">Ejemplos</p><h2>Cuánto pagarías <span class="serif">al mes</span></h2><p class="s-sub">$3.50 por apartamento, con un mínimo de $140 al mes por residencial. Precios en USD.</p></div>
+  <div class="price-table"><table><caption class="sr-only">Precio mensual según el número de apartamentos</caption><thead><tr><th scope="col">Apartamentos</th><th scope="col">Total al mes</th><th scope="col">Por apartamento</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <p class="s-sub" style="margin-top:18px">Con pago anual son $35 por apartamento al año (2 meses gratis). Residentes y usuarios no tienen costo.</p></div></section>'''
+    main += related_block(["cuotas-y-pagos", "finanzas-del-residencial", "control-de-acceso-con-qr"], "f", "Qué hace cada función")
     main += faq_block(PRICING_FAQ, "Preguntas sobre el precio")
     main += cta_band()
-    write(path, page("Precio de Vecinoo: $3.50 por apartamento, todo incluido", "Un solo precio por apartamento: $3.50 al mes con todas las funciones, mínimo $140 mensuales y 2 meses gratis con pago anual. 30 días de prueba.", path, main, [crumbs_ld(crumbs), faq_ld(PRICING_FAQ)]))
+    write(path, page("Precio de Vecinoo: $3.50 por apartamento, todo incluido", "Un solo precio por apartamento: $3.50 al mes con todas las funciones, mínimo $140 mensuales y 2 meses gratis con pago anual. 30 días de prueba.", path, main, [crumbs_ld(crumbs), faq_ld(PRICING_FAQ), {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vecinoo", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android, Web", "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "3.50", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "3.50", "priceCurrency": "USD", "unitText": "apartamento al mes"}, "description": "Todas las funciones incluidas. Mínimo mensual de $140."}}]))
     return path
 
 def build_faq():

@@ -113,6 +113,9 @@ FEATURES = [
    ("Pagos por validar","La administración tiene a la vista los pagos pendientes de validación y el monto que representan."),
    ("Historial de cobros","Un registro claro por periodo, con estados como pendiente, pagado o cancelado y su fecha de vencimiento."),
    ("Tranquilidad para ambos lados","Cuando todo está al día, la app lo dice: «Estás al día con tus pagos»."),
+   ("Cuotas mensuales recurrentes","Desde el portal, la administración genera las cuotas del mes por unidad."),
+   ("Pagos individuales, masivos o importados","Registra un pago, varios a la vez o impórtalos, y carga la deuda anterior de cada unidad."),
+   ("Morosidad a la vista","Ve qué unidades tienen cuotas vencidas y cómo viene la cobranza en los últimos 6 meses."),
   ],
   steps=[
    ("La administración define la cuota","Registra las cuotas del residencial y sus fechas de vencimiento."),
@@ -320,6 +323,8 @@ SOLUTIONS = [
    ("Una vista de lo que pasa hoy","El panel del residencial resume pagos pendientes, incidencias abiertas, visitas y reservas."),
    ("Seguimiento de incidencias","Qué sigue abierto, qué ya se resolvió y qué fue cancelado."),
    ("Transparencia en cuotas","El estado de los cobros y el monto pendiente, sin esperar el reporte mensual."),
+   ("Reportes y presupuesto","La administración puede mostrar ingresos, egresos y resultado por período, por categoría y por cuenta, contra el presupuesto, y exportarlos a CSV o imprimirlos."),
+   ("Control de gastos","Los gastos se registran con proveedor y categoría, y pueden exigir aprobación antes de pagarse según el monto que defina el propietario."),
    ("Comunicación oficial","Los comunicados de la junta llegan a todos los vecinos por un canal definido."),
   ],
   links=["incidencias-y-reportes","cuotas-y-pagos","comunicados-y-anuncios"],
@@ -562,4 +567,28 @@ PRICING_FAQ = [
  ("¿Cobran a los residentes o por usuario?","No. No hay costo por usuario ni costo para los residentes."),
  ("¿Puedo probarlo antes?","Sí, hay 30 días de prueba."),
  ("¿En qué moneda se factura?","En dólares estadounidenses (USD). Las condiciones de facturación se confirman en tu propuesta."),
+]
+
+
+# ───────── Ampliaciones por solución (solo lo que la plataforma hace hoy) ─────────
+def _sol(slug):
+    return next(s for s in SOLUTIONS if s["slug"] == slug)
+
+_sol("empresas-administradoras")["what"] += [
+    ("Datos separados por residencial", "Cada residencial tiene sus propios datos, usuarios y roles de propietario, administrador y seguridad, con bitácora de actividad."),
+    ("Cobros y finanzas en cada comunidad", "Cuotas y morosidad, cuentas, gastos con aprobación, presupuesto y reportes, para cada residencial."),
+]
+_sol("empresas-administradoras")["faq"] += [
+    ("¿En qué países funciona?", "Vecinoo opera desde El Salvador y puede usarse en cualquier país. El portal funciona desde el navegador, el precio es en USD y las condiciones de facturación se confirman en tu propuesta."),
+]
+_sol("administradores-de-residenciales")["faq"] += [
+    ("¿Cómo descargan la app mis residentes?", "La app solo funciona con una invitación. Te compartimos los enlaces de descarga cuando ya creaste tu cuenta de administración, y tú creas la invitación de cada residente desde el portal."),
+    ("¿Vecinoo procesa los pagos de las cuotas?", "No. Vecinoo registra y da seguimiento a los pagos y comprobantes; la forma de pago la define cada administración."),
+]
+_sol("app-para-residentes")["faq"] += [
+    ("¿Dónde descargo la app?", "Tu administración te invita y te comparte el acceso a la app. Sin una invitación de tu administración no podrás entrar, aunque la tengas instalada."),
+    ("¿Cuánto cuesta la app para los residentes?", "Nada. El precio es por apartamento y lo contrata la administración; los residentes usan la app sin costo."),
+]
+_sol("juntas-directivas-y-condominios")["faq"] += [
+    ("¿Cuánto cuesta para un condominio?", "$3.50 por apartamento al mes con todas las funciones, con un mínimo de $140 al mes. Hay 30 días de prueba."),
 ]
