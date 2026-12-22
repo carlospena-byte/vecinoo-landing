@@ -215,7 +215,7 @@ body.ready .hero h1 .ln:nth-child(3) > span { animation-delay: .18s; }
 .manifesto .w.serif { color: var(--forest); }
 
 /* ───────── Features (sticky stack) ───────── */
-.features { background: var(--paper); padding-top: clamp(72px, 10vw, 150px); padding-bottom: 12vh; }
+.features { background: var(--paper); padding-bottom: clamp(72px, 10vw, 150px); }
 .features-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding-bottom: 48px; flex-wrap: wrap; }
 .features-head h2 { font: 600 clamp(40px, 7vw, 120px)/.92 var(--display); letter-spacing: -.055em; }
 .features-head p { max-width: 340px; color: var(--mute); }
@@ -519,7 +519,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 @media (max-height: 640px) { .portal-pin { min-height: 0; } .pdesc p { font-size: 15px; } }
 
 /* ───────── Todo incluido (bento) ───────── */
-.incluye { background: var(--paper); padding: clamp(40px, 6vw, 90px) 0 clamp(80px, 11vw, 160px); }
+.incluye { background: var(--paper); padding: clamp(72px, 10vw, 150px) 0 clamp(72px, 10vw, 150px); }
 .inc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .icard { background: var(--bg); color: var(--fg); border-radius: 28px; padding: clamp(24px, 2.6vw, 40px); border: 1px solid rgba(15, 26, 20, .08); display: flex; flex-direction: column; gap: 18px; }
 .icard.w2 { grid-column: span 2; }

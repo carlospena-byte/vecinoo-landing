@@ -416,7 +416,7 @@ def home_extras():
     else:
         s = s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', ld + '<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
     # "Saber más" links on the feature cards (Finanzas and Visibilidad link to in-page anchors set in index.html)
-    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Cobros y morosidad": "cuotas-y-pagos", "Finanzas bajo control": "finanzas-del-residencial", "Comunicación centralizada": "comunicados-y-anuncios"}
+    links = {"Accesos con QR": "control-de-acceso-con-qr", "Reservas organizadas": "reservas-de-amenidades", "Comunicación centralizada": "comunicados-y-anuncios"}
     for h, slug in links.items():
         s = re.sub(r'(<h3>' + re.escape(h) + r'</h3>.*?</ul>)(\s*<a class="more-link"[^>]*>.*?</a>)?', lambda m: m.group(1) + f'\n            <a class="more-link" href="{fl(slug)}">Saber más →</a>', s, count=1, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
