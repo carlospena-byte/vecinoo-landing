@@ -383,3 +383,9 @@
 
 .footer-top a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .footer-top a:hover, .footer-top a:focus-visible { text-decoration-thickness: 2px; }
+
+/* Móvil: sobre fondos oscuros (pie, portal, precios…) la píldora del logo pasa a crema, opaca,
+   para que no se confunda con el verde del fondo ni deje ver el texto que pasa por debajo. */
+@media (max-width: 860px) {
+  body .logo.on-dark { background: var(--paper); color: var(--forest); --r2: #6f9a1c; border-color: transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
