@@ -451,18 +451,8 @@
           </label>
           <label class="field"><span>Residencial o empresa</span><input name="empresa" type="text" placeholder="Nombre de la comunidad" autocomplete="organization" required /></label>
           <label class="field"><span>Apartamentos en total</span><input name="apartamentos" type="number" min="1" inputmode="numeric" placeholder="Ej. 50" required /></label>
-          <label class="field"><span>Residenciales que administras <em class="opt">(opcional)</em></span><input name="residenciales" type="number" min="1" inputmode="numeric" placeholder="Ej. 1" /></label>
-          <label class="field wide"><span>¿Qué necesitas mejorar primero?</span>
-            <select name="prioridad" required>
-              <option value="" selected disabled>Cobros, finanzas, accesos, reservas o comunicación</option>
-              <option>Accesos y visitas</option>
-              <option>Reservas de amenidades</option>
-              <option>Cobros y morosidad</option>
-              <option>Finanzas y reportes</option>
-              <option>Comunicación con residentes</option>
-              <option>Incidencias</option>
-            </select>
-          </label>
+          <label class="field"><span>Residenciales que administras <em class="opt">(opcional)</em></span><input name="residenciales" type="number" min="1" inputmode="numeric" placeholder="Ej. 1" value="1" /></label>
+          <fieldset class="field wide chips"><legend>¿Qué necesitas mejorar primero? <em class="opt">(opcional)</em></legend><div class="pick-row"><label class="pick"><input type="radio" name="prioridad" value="Accesos y visitas" /><b>Accesos y visitas</b></label><label class="pick"><input type="radio" name="prioridad" value="Reservas de amenidades" /><b>Reservas de amenidades</b></label><label class="pick"><input type="radio" name="prioridad" value="Cobros y morosidad" /><b>Cobros y morosidad</b></label><label class="pick"><input type="radio" name="prioridad" value="Finanzas y reportes" /><b>Finanzas y reportes</b></label><label class="pick"><input type="radio" name="prioridad" value="Comunicación con residentes" /><b>Comunicación con residentes</b></label><label class="pick"><input type="radio" name="prioridad" value="Incidencias" /><b>Incidencias</b></label></div></fieldset>
         </div>
         <button type="submit" class="btn">Solicitar mi demo <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></button>
         <p class="fstatus" id="form-status" role="status" aria-live="polite">Usaremos estos datos para contactarte sobre tu solicitud.</p>
@@ -589,6 +579,16 @@
   }
   slider.addEventListener('input', updatePricing);
   updatePricing();
+
+
+  /* Chips del formulario: se puede quitar la selección volviendo a pulsar */
+  $$('.pick input').forEach(function (r) {
+    r.addEventListener('click', function () {
+      if (r.dataset.was === '1') { r.checked = false; r.dataset.was = ''; return; }
+      $$('.pick input').forEach(function (o) { o.dataset.was = ''; });
+      r.dataset.was = '1';
+    });
+  });
 
   /* Demo form: posts to /api/demo, which emails the sales inbox via Resend. */
   var form = $('#demo-form'), status = $('#form-status'), submitBtn = $('button[type="submit"]', form);

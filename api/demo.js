@@ -4,7 +4,7 @@
 // RESEND_FROM_EMAIL (default hola@vecinoo.app), RESEND_FROM_NAME (default Vecinoo),
 // DEMO_TO_EMAIL (default hola@vecinoo.app).
 
-const OPTIONAL = new Set(['cargo', 'residenciales']);
+const OPTIONAL = new Set(['cargo', 'residenciales', 'prioridad']);
 const FIELDS = [
   ['nombre', 'Nombre'],
   ['correo', 'Correo'],
