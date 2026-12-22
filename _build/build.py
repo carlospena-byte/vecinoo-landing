@@ -62,7 +62,7 @@ def footer_html():
     <div class="fcols">{c}</div>
     <div class="footer-top">
       <p>Un residencial que funciona solo. Cobros, finanzas, visitas y reservas en una sola plataforma.</p>
-      <p>© {datetime.date.today().year} Vecinoo</p>
+      <p>© {datetime.date.today().year} Vecinoo · Desarrollado y mantenido por <a href="https://devsignx.com" target="_blank" rel="noopener">DEVSIGNX<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
     </div>
   </div>
   <div class="mega" aria-hidden="true">vecin{RINGS}</div>

@@ -594,3 +594,5 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .pick b { white-space: nowrap; }
 .dform .field > span, .dform .field.chips legend { line-height: 1.35; }
 .dform .field .opt { letter-spacing: .06em; }
+/* Los campos de una misma fila se alinean por abajo aunque una etiqueta ocupe dos líneas */
+.fgrid { align-items: end; }

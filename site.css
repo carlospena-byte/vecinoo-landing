@@ -377,3 +377,6 @@
   .nav.on-dark::before { background: linear-gradient(to bottom, rgba(15, 26, 20, .94) 0%, rgba(15, 26, 20, .78) 45%, rgba(15, 26, 20, 0) 100%); }
   .menu-open .nav::before { opacity: 0; }
 }
+
+.footer-top a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.footer-top a:hover, .footer-top a:focus-visible { text-decoration-thickness: 2px; }
